@@ -8,8 +8,6 @@
     <string name="matlog_log_level_verbose">Podrobný</string>
     <string name="matlog_log_level_warn">Varovat</string>
     <string name="matlog_log_level_wtf">Jaké strašlivé selhání</string>
-    <string name="matlog_add_filter">Přidat filtr</string>
-    <string name="matlog_add_filter_ellipsis">Přidat filtr…</string>
     <string name="matlog_copy_to_clipboard">Zkopírovat do schránky</string>
     <string name="matlog_default_in_parens">(Výchozí)</string>
     <string name="matlog_delete">Smazat</string>
@@ -38,7 +36,6 @@
     <string name="matlog_pref_expanded_by_default_summary">Ve výchozím nastavení zobrazit celý text protokolu</string>
     <string name="matlog_pref_expanded_by_default_title">Rozbalit ve výchozím nastavení</string>
     <string name="matlog_pref_log_line_period_error">Zadejte celé číslo mezi 1 a 1000.</string>
-    <string name="matlog_pref_log_line_period_summary">Při zaznamenávání zapsat na SD kartu každých %1$d řádků (výchozí: %2$s).</string>
     <string name="matlog_pref_log_line_period_title">Perioda zápisu</string>
     <string name="matlog_pref_text_size_title">Velikost textu</string>
     <string name="matlog_record_log">Protokolování</string>
@@ -52,11 +49,11 @@
     <string name="matlog_text_filter_ellipsis">Filtr…</string>
     <string name="matlog_text_filter_text">Filtrovat text</string>
     <string name="matlog_text_include_device_info">Zahrnout informace o zařízení</string>
-    <string name="matlog_text_size_large_name">Velké (14 bodů)</string>
-    <string name="matlog_text_size_medium_name">Střední (12 bodů)</string>
-    <string name="matlog_text_size_small_name">Malé (10 bodů)</string>
-    <string name="matlog_text_size_xlarge_name">Extra velké (16 bodů)</string>
-    <string name="matlog_text_size_xsmall_name">Extra malé (8 bodů)</string>
+    <string name="matlog_text_size_large_name">Velké (14 sp)</string>
+    <string name="matlog_text_size_medium_name">Střední (12 sp)</string>
+    <string name="matlog_text_size_small_name">Malé (10 sp)</string>
+    <string name="matlog_text_size_xlarge_name">Extra velké (16 sp)</string>
+    <string name="matlog_text_size_xsmall_name">Extra malé (8 sp)</string>
     <string name="matlog_title_filter">Filtr</string>
     <string name="matlog_title_filters">Filtry</string>
     <string name="matlog_toast_invalid_display_limit">Prosím zadejte platné číslo mezi %1$d a %2$d.</string>
@@ -67,15 +64,11 @@
         <item quantity="many">Protokol je příliš velký; zobrazuje posledních <xliff:g example="1" id="lines">%1$d</xliff:g> řádků.</item>
         <item quantity="other">Protokol je příliš velký; zobrazuje posledních <xliff:g example="1" id="lines">%1$d</xliff:g> řádků.</item>
     </plurals>
-    <string name="matlog_unable_to_save_log">Nelze uložit protokol. Zadali jste platný název souboru?</string>
     <string name="matlog_clear">Vyčistit</string>
     <string name="matlog_expand_or_collapse_all">Rozbalit/sbalit vše</string>
     <string name="matlog_search">Hledat</string>
     <string name="matlog_scrubber">Vynechat citlivé informace</string>
-    <string name="matlog_scrubber_summary">Vymazat citlivé informace jako webové URL, telefonní čísla nebo e-maily</string>
     <string name="matlog_save_log_zip">Uložit zip</string>
     <string name="matlog_share_log">Sdílet</string>
-    <string name="matlog_channel_name">Záznam oznámení</string>
-    <string name="matlog_message_filters">Klikněte na filtr pro aktivaci</string>
     <string name="matlog_widget_status_recording">Nahrávání</string>
 </resources>

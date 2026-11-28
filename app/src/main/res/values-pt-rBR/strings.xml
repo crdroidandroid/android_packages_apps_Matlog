@@ -8,8 +8,6 @@
     <string name="matlog_log_level_verbose">Verbose</string>
     <string name="matlog_log_level_warn">Aviso</string>
     <string name="matlog_log_level_wtf">Que falha terrível</string>
-    <string name="matlog_add_filter">Adicionar Filtro</string>
-    <string name="matlog_add_filter_ellipsis">Adicionar Filtro</string>
     <string name="matlog_copy_to_clipboard">Copiar para área de transferência</string>
     <string name="matlog_default_in_parens">(Padrão)</string>
     <string name="matlog_delete">Apagar</string>
@@ -38,7 +36,6 @@
     <string name="matlog_pref_expanded_by_default_summary">Mostrar texto completo do log por padrão.</string>
     <string name="matlog_pref_expanded_by_default_title">Expandir por padrão</string>
     <string name="matlog_pref_log_line_period_error">Digite um número inteiro entre 1 e 1000.</string>
-    <string name="matlog_pref_log_line_period_summary">Ao gravar, escreva no cartão SD a cada %1$d linha(s) (padrão: %2$s).</string>
     <string name="matlog_pref_log_line_period_title">Período de gravação</string>
     <string name="matlog_pref_text_size_title">Tamanho do texto</string>
     <string name="matlog_record_log">Registro de registro</string>
@@ -52,11 +49,11 @@
     <string name="matlog_text_filter_ellipsis">Filtrar…</string>
     <string name="matlog_text_filter_text">Filtrar texto</string>
     <string name="matlog_text_include_device_info">Incluir informações do dispositivo</string>
-    <string name="matlog_text_size_large_name">Grande (14pt)</string>
-    <string name="matlog_text_size_medium_name">Médio (12pt)</string>
-    <string name="matlog_text_size_small_name">Pequeno (10pt)</string>
-    <string name="matlog_text_size_xlarge_name">Extra grande (16pt)</string>
-    <string name="matlog_text_size_xsmall_name">Extra Pequeno (8pt)</string>
+    <string name="matlog_text_size_large_name">Grande (14 sp)</string>
+    <string name="matlog_text_size_medium_name">Médio (12 sp)</string>
+    <string name="matlog_text_size_small_name">Pequeno (10 sp)</string>
+    <string name="matlog_text_size_xlarge_name">Extra grande (16 sp)</string>
+    <string name="matlog_text_size_xsmall_name">Extra Pequeno (8 sp)</string>
     <string name="matlog_title_filter">Filtro</string>
     <string name="matlog_title_filters">Filtros</string>
     <string name="matlog_toast_invalid_display_limit">Insira um número entre %1$s e %2$s</string>
@@ -65,15 +62,11 @@
         <item quantity="one"> Log muito grande; mostrando por último <xliff:g example="1" id="lines">%1$d</xliff:g> linha.</item>
         <item quantity="other">Log muito grande; mostrando por último <xliff:g example="1" id="lines">%1$d</xliff:g> linhas.</item>
     </plurals>
-    <string name="matlog_unable_to_save_log">Não foi possível salvar o log. Você digitou um nome de arquivo válido?</string>
     <string name="matlog_clear">Limpar</string>
     <string name="matlog_expand_or_collapse_all">Expandir / Recolher tudo</string>
     <string name="matlog_search">Procurar</string>
     <string name="matlog_scrubber">Omitir informações confidenciais</string>
-    <string name="matlog_scrubber_summary">Omitir informações confidenciais como URLs da web, números de telefone ou e-mails</string>
     <string name="matlog_save_log_zip">Salvar zip</string>
     <string name="matlog_share_log">Compartilhar</string>
-    <string name="matlog_channel_name">Gravar notificação </string>
-    <string name="matlog_message_filters">Clique no filtro para ativar</string>
     <string name="matlog_widget_status_recording">Gravando</string>
 </resources>

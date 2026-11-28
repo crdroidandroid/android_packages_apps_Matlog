@@ -9,8 +9,6 @@
     <string name="matlog_log_level_verbose">Подробно</string>
     <string name="matlog_log_level_warn">Предупреждения</string>
     <string name="matlog_log_level_wtf">Какая ужасная ошибка</string>
-    <string name="matlog_add_filter">Добавить фильтр</string>
-    <string name="matlog_add_filter_ellipsis">Добавить фильтр…</string>
     <string name="matlog_copy_to_clipboard">Копировать в буфер</string>
     <string name="matlog_default_in_parens">(По умолчанию)</string>
     <string name="matlog_delete">Удалить</string>
@@ -39,7 +37,6 @@
     <string name="matlog_pref_expanded_by_default_summary">По умолчанию показывать полный текст журнала.</string>
     <string name="matlog_pref_expanded_by_default_title">Развернуть по умолчанию</string>
     <string name="matlog_pref_log_line_period_error">Пожалуйста, введите целое число от 1 до 1000.</string>
-    <string name="matlog_pref_log_line_period_summary">При записи сохранять на SD-карту каждые %1$d строк(и) (по умолчанию: %2$s).</string>
     <string name="matlog_pref_log_line_period_title">Период записи</string>
     <string name="matlog_pref_text_size_title">Размер текста</string>
     <string name="matlog_record_log">Запись журнала</string>
@@ -53,11 +50,11 @@
     <string name="matlog_text_filter_ellipsis">Фильтр…</string>
     <string name="matlog_text_filter_text">Текст фильтра</string>
     <string name="matlog_text_include_device_info">Включить информацию об устройстве</string>
-    <string name="matlog_text_size_large_name">Большой (14pt)</string>
-    <string name="matlog_text_size_medium_name">Средний (12pt)</string>
-    <string name="matlog_text_size_small_name">Маленький (10pt)</string>
-    <string name="matlog_text_size_xlarge_name">Очень большой (16pt)</string>
-    <string name="matlog_text_size_xsmall_name">Очень маленький (8pt)</string>
+    <string name="matlog_text_size_large_name">Большой (14 sp)</string>
+    <string name="matlog_text_size_medium_name">Средний (12 sp)</string>
+    <string name="matlog_text_size_small_name">Маленький (10 sp)</string>
+    <string name="matlog_text_size_xlarge_name">Очень большой (16 sp)</string>
+    <string name="matlog_text_size_xsmall_name">Очень маленький (8 sp)</string>
     <string name="matlog_title_filter">Фильтр</string>
     <string name="matlog_title_filters">Фильтры</string>
     <string name="matlog_toast_invalid_display_limit">Пожалуйста, введите допустимое число между %1$d и %2$d.</string>
@@ -66,16 +63,12 @@
         <item quantity="one">Журнал слишком большой; показывается <xliff:g example="1" id="lines">%1$d</xliff:g> последняя строка.</item>
         <item quantity="other">Журнал слишком большой; показываются последние <xliff:g example="1" id="lines">%1$d</xliff:g> строк.</item>
     </plurals>
-    <string name="matlog_unable_to_save_log">Не удалось сохранить журнал. Вы ввели допустимое имя файла?</string>
     <string name="matlog_clear">Очистить</string>
     <string name="matlog_expand_or_collapse_all">Развернуть/свернуть всё</string>
     <string name="matlog_search">Поиск</string>
     <string name="matlog_scrubber">Удалять конфиденциальную информацию</string>
-    <string name="matlog_scrubber_summary">Не показывать конфиденциальную информацию, такую как веб-адреса, номера телефонов или адреса электронной почты</string>
     <string name="matlog_save_log_zip">Сохранить zip</string>
     <string name="matlog_share_log">Поделиться</string>
-    <string name="matlog_channel_name">Уведомление о записи</string>
-    <string name="matlog_message_filters">Нажмите на фильтр для активации</string>
     <string name="matlog_widget_status_recording">Запись</string>
 
 

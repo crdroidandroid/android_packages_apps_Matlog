@@ -8,8 +8,6 @@
     <string name="matlog_log_level_verbose">詳細</string>
     <string name="matlog_log_level_warn">警告</string>
     <string name="matlog_log_level_wtf">なんとひどい失敗だ</string>
-    <string name="matlog_add_filter">フィルターの追加</string>
-    <string name="matlog_add_filter_ellipsis">フィルターの追加…</string>
     <string name="matlog_copy_to_clipboard">クリップボードにコピー</string>
     <string name="matlog_default_in_parens">(既定)</string>
     <string name="matlog_delete">削除</string>
@@ -38,7 +36,6 @@
     <string name="matlog_pref_expanded_by_default_summary">既定で全てのログテキストを表示する</string>
     <string name="matlog_pref_expanded_by_default_title">既定で展開</string>
     <string name="matlog_pref_log_line_period_error">1から1000の間の整数を入力して下さい。</string>
-    <string name="matlog_pref_log_line_period_summary">録音時は  %1$d 行ごとに SD カードに書き込みます (既定: %2$s)</string>
     <string name="matlog_pref_log_line_period_title">書き込み時間</string>
     <string name="matlog_pref_text_size_title">文字サイズ</string>
     <string name="matlog_record_log">ログを記録</string>
@@ -52,11 +49,11 @@
     <string name="matlog_text_filter_ellipsis">フィルター…</string>
     <string name="matlog_text_filter_text">フィルターテキスト</string>
     <string name="matlog_text_include_device_info">デバイス情報を含みます</string>
-    <string name="matlog_text_size_large_name">大 (14pt)</string>
-    <string name="matlog_text_size_medium_name">中 (12pt)</string>
-    <string name="matlog_text_size_small_name">小 (10pt)</string>
-    <string name="matlog_text_size_xlarge_name">特大 (16pt)</string>
-    <string name="matlog_text_size_xsmall_name">特小 (8pt)</string>
+    <string name="matlog_text_size_large_name">大 (14 sp)</string>
+    <string name="matlog_text_size_medium_name">中 (12 sp)</string>
+    <string name="matlog_text_size_small_name">小 (10 sp)</string>
+    <string name="matlog_text_size_xlarge_name">特大 (16 sp)</string>
+    <string name="matlog_text_size_xsmall_name">特小 (8 sp)</string>
     <string name="matlog_title_filter">フィルター</string>
     <string name="matlog_title_filters">フィルター</string>
     <string name="matlog_toast_invalid_display_limit">%1$d から %2$d までの有効な値を入力して下さい。</string>
@@ -64,15 +61,11 @@
     <plurals name="matlog_toast_log_truncated">
         <item quantity="other">ログが大きすぎます。最後の<xliff:g example="1" id="lines">%1$d</xliff:g>行を表示します。</item>
     </plurals>
-    <string name="matlog_unable_to_save_log">ログを保存できません。有効なファイル名を入力しましたか?</string>
     <string name="matlog_clear">消去</string>
     <string name="matlog_expand_or_collapse_all">全て展開/折り畳む</string>
     <string name="matlog_search">検索</string>
     <string name="matlog_scrubber">機密情報を省略</string>
-    <string name="matlog_scrubber_summary">ウェブ URL、電話番号、メールなどの機密情報を省略する</string>
     <string name="matlog_save_log_zip">ZIP を保存</string>
     <string name="matlog_share_log">共有</string>
-    <string name="matlog_channel_name">通知を記録</string>
-    <string name="matlog_message_filters">フィルターをクリックして有効化</string>
     <string name="matlog_widget_status_recording">記録中です</string>
 </resources>

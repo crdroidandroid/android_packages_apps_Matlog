@@ -8,8 +8,6 @@
     <string name="matlog_log_level_verbose">Teferruat</string>
     <string name="matlog_log_level_warn">Îkâz</string>
     <string name="matlog_log_level_wtf">Sıra Dışı</string>
-    <string name="matlog_add_filter">Filtre İlâve Et</string>
-    <string name="matlog_add_filter_ellipsis">Filtre İlâve Et…</string>
     <string name="matlog_copy_to_clipboard">Panoya kopyala</string>
     <string name="matlog_default_in_parens">(Varsayılan)</string>
     <string name="matlog_delete">Sil</string>
@@ -38,7 +36,6 @@
     <string name="matlog_pref_expanded_by_default_summary">Varsayılan olarak bütün günlük metnini göster.</string>
     <string name="matlog_pref_expanded_by_default_title">Varsayılan Olarak Genişlet</string>
     <string name="matlog_pref_log_line_period_error">Lütfen 1 ve 1000 aralığında bulunan bir tamsayı yazın</string>
-    <string name="matlog_pref_log_line_period_summary">Kayıt esnasında, her %1$d satırda SD karta yaz (varsayılan: %2$s).</string>
     <string name="matlog_pref_log_line_period_title">Yazma Periyodu</string>
     <string name="matlog_pref_text_size_title">Metin Boyutu</string>
     <string name="matlog_record_log">Günlük Kaydı</string>
@@ -52,11 +49,11 @@
     <string name="matlog_text_filter_ellipsis">Filtre…</string>
     <string name="matlog_text_filter_text">Filtre metni</string>
     <string name="matlog_text_include_device_info">Cihaz bilgisini dâhil et</string>
-    <string name="matlog_text_size_large_name">Büyük (14 nk)</string>
-    <string name="matlog_text_size_medium_name">Orta (12 nk)</string>
-    <string name="matlog_text_size_small_name">Küçük (10 nk)</string>
-    <string name="matlog_text_size_xlarge_name">Çok Büyük (16 nk)</string>
-    <string name="matlog_text_size_xsmall_name">Çok Küçük (8 nk)</string>
+    <string name="matlog_text_size_large_name">Büyük (14 sp)</string>
+    <string name="matlog_text_size_medium_name">Orta (12 sp)</string>
+    <string name="matlog_text_size_small_name">Küçük (10 sp)</string>
+    <string name="matlog_text_size_xlarge_name">Çok Büyük (16 sp)</string>
+    <string name="matlog_text_size_xsmall_name">Çok Küçük (8 sp)</string>
     <string name="matlog_title_filter">Filtre</string>
     <string name="matlog_title_filters">Filtreler</string>
     <string name="matlog_toast_invalid_display_limit">Lütfen %1$d ve %2$d arasında bulunan geçerli bir sayı girin.</string>
@@ -65,15 +62,11 @@
         <item quantity="one">Günlük çok büyük; son <xliff:g example="1" id="lines">%1$d</xliff:g> satır gösteriliyor.</item>
         <item quantity="other">Günlük çok büyük; son <xliff:g example="1" id="lines">%1$d</xliff:g> satır gösteriliyor.</item>
     </plurals>
-    <string name="matlog_unable_to_save_log">Günlük kaydedilemedi. Geçerli bir dosya adı yazdınız mı?</string>
     <string name="matlog_clear">Temizle</string>
     <string name="matlog_expand_or_collapse_all">Hepsini genişlet/daralt</string>
     <string name="matlog_search">Ara</string>
     <string name="matlog_scrubber">Hassas bilgileri çıkar</string>
-    <string name="matlog_scrubber_summary">Web url\'leri, telefon numaraları veya e-postalar gibi hassas bilgileri çıkarın</string>
     <string name="matlog_save_log_zip">Zip olarak kaydet</string>
     <string name="matlog_share_log">Paylaş</string>
-    <string name="matlog_channel_name">Kayıt bildirimi</string>
-    <string name="matlog_message_filters">Devreye sokmak için filtre üzerine tıklayın</string>
     <string name="matlog_widget_status_recording">Kaydediliyor</string>
 </resources>
