@@ -87,19 +87,24 @@ class CrashesActivity : ComponentActivity() {
 
     private val selectedCrashId = mutableStateOf<Long?>(null)
     private val selectedExceptionId = mutableStateOf<Long?>(null)
+    private val selectedDenialId = mutableStateOf<Long?>(null)
     private val selectedTab = mutableIntStateOf(TAB_CRASHES)
     private var exportingCrashId: Long? = null
     private var exportingExceptionId: Long? = null
+    private var exportingDenialId: Long? = null
 
     private val exportLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument(LogExporter.MIME_TEXT)) { uri ->
             val crashId = exportingCrashId
             val exceptionId = exportingExceptionId
+            val denialId = exportingDenialId
             exportingCrashId = null
             exportingExceptionId = null
+            exportingDenialId = null
             if (uri == null) return@registerForActivityResult
             if (crashId != null) exportCrash(crashId, uri)
             if (exceptionId != null) exportException(exceptionId, uri)
+            if (denialId != null) exportDenial(denialId, uri)
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -108,9 +113,11 @@ class CrashesActivity : ComponentActivity() {
             ?.takeIf { it != -1L }
             ?: crashIdFrom(intent)
         selectedExceptionId.value = savedInstanceState?.getLong(STATE_EXCEPTION_ID, -1L)?.takeIf { it != -1L }
+        selectedDenialId.value = savedInstanceState?.getLong(STATE_DENIAL_ID, -1L)?.takeIf { it != -1L }
         selectedTab.intValue = savedInstanceState?.getInt(STATE_TAB, TAB_CRASHES) ?: TAB_CRASHES
         exportingCrashId = savedInstanceState?.getLong(STATE_EXPORTING_ID, -1L)?.takeIf { it != -1L }
         exportingExceptionId = savedInstanceState?.getLong(STATE_EXPORTING_EXCEPTION_ID, -1L)?.takeIf { it != -1L }
+        exportingDenialId = savedInstanceState?.getLong(STATE_EXPORTING_DENIAL_ID, -1L)?.takeIf { it != -1L }
         val repository = CrashRepository.get(this)
         if (savedInstanceState == null) {
             handleShareIntent(intent)
@@ -119,8 +126,10 @@ class CrashesActivity : ComponentActivity() {
             MatlogTheme {
                 val crashId by selectedCrashId
                 val exceptionId by selectedExceptionId
+                val denialId by selectedDenialId
                 val crash = crashId
                 val exception = exceptionId
+                val denial = denialId
                 when {
                     crash != null -> {
                         BackHandler { selectedCrashId.value = null }
@@ -160,12 +169,30 @@ class CrashesActivity : ComponentActivity() {
                             },
                         )
                     }
+                    denial != null -> {
+                        BackHandler { selectedDenialId.value = null }
+                        DenialDetailsScreen(
+                            repository = repository,
+                            denialId = denial,
+                            onBack = { selectedDenialId.value = null },
+                            onShare = { shareDenial(it) },
+                            onExport = {
+                                exportingDenialId = it.id
+                                exportLauncher.launch(LogExporter.textFilename())
+                            },
+                            onDelete = {
+                                selectedDenialId.value = null
+                                lifecycleScope.launch(Dispatchers.IO) { repository.dismissDenial(it.id) }
+                            },
+                        )
+                    }
                     else -> CrashesHomeScreen(
                         repository = repository,
                         tab = selectedTab.intValue,
                         onTabChange = { selectedTab.intValue = it },
                         onCrashClick = { selectedCrashId.value = it.id },
                         onExceptionClick = { selectedExceptionId.value = it.id },
+                        onDenialClick = { selectedDenialId.value = it.id },
                         onBack = { finish() },
                     )
                 }
@@ -177,6 +204,7 @@ class CrashesActivity : ComponentActivity() {
         super.onNewIntent(intent)
         crashIdFrom(intent)?.let {
             selectedExceptionId.value = null
+            selectedDenialId.value = null
             selectedTab.intValue = TAB_CRASHES
             selectedCrashId.value = it
         }
@@ -199,6 +227,10 @@ class CrashesActivity : ComponentActivity() {
 
     private fun shareException(exception: ExceptionInfo) {
         shareText(exception.log, exception.packageName, R.string.matlog_exception_share_subject)
+    }
+
+    private fun shareDenial(denial: DenialInfo) {
+        shareText(denialReport(denial), denial.owner, R.string.matlog_denial_share_subject)
     }
 
     // shared as a file, the same way as a normal log
@@ -247,6 +279,13 @@ class CrashesActivity : ComponentActivity() {
         }
     }
 
+    private fun exportDenial(id: Long, uri: Uri) {
+        lifecycleScope.launch {
+            val denial = withContext(Dispatchers.IO) { CrashRepository.get(this@CrashesActivity).getDenial(id) }
+            exportText(denial?.let { denialReport(it) }, uri)
+        }
+    }
+
     private fun exportText(text: String?, uri: Uri) {
         if (text == null) {
             Toast.makeText(this, R.string.matlog_export_failed, Toast.LENGTH_LONG).show()
@@ -259,9 +298,11 @@ class CrashesActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
         selectedCrashId.value?.let { outState.putLong(EXTRA_CRASH_ID, it) }
         selectedExceptionId.value?.let { outState.putLong(STATE_EXCEPTION_ID, it) }
+        selectedDenialId.value?.let { outState.putLong(STATE_DENIAL_ID, it) }
         outState.putInt(STATE_TAB, selectedTab.intValue)
         exportingCrashId?.let { outState.putLong(STATE_EXPORTING_ID, it) }
         exportingExceptionId?.let { outState.putLong(STATE_EXPORTING_EXCEPTION_ID, it) }
+        exportingDenialId?.let { outState.putLong(STATE_EXPORTING_DENIAL_ID, it) }
     }
 
     private fun crashIdFrom(intent: Intent?): Long? =
@@ -273,9 +314,12 @@ class CrashesActivity : ComponentActivity() {
         private const val STATE_TAB = "tab"
         private const val STATE_EXPORTING_ID = "exporting_crash_id"
         private const val STATE_EXPORTING_EXCEPTION_ID = "exporting_exception_id"
+        private const val STATE_DENIAL_ID = "denial_id"
+        private const val STATE_EXPORTING_DENIAL_ID = "exporting_denial_id"
         private const val ACTION_SHARE_CRASH = "com.crdroid.logcat.action.SHARE_CRASH"
         internal const val TAB_CRASHES = 0
         internal const val TAB_EXCEPTIONS = 1
+        internal const val TAB_DENIALS = 2
 
         fun shareIntent(context: Context, crashId: Long): Intent =
             intent(context, crashId).setAction(ACTION_SHARE_CRASH)
@@ -286,6 +330,9 @@ class CrashesActivity : ComponentActivity() {
                 .apply { crashId?.let { putExtra(EXTRA_CRASH_ID, it) } }
     }
 }
+
+// the suggested rule first, then the raw denials it was built from
+private fun denialReport(denial: DenialInfo): String = denial.rule + "\n\n" + denial.log
 
 private enum class ExceptionSort(val labelRes: Int) {
     LAST_SEEN(R.string.matlog_exceptions_sort_last_seen),
@@ -301,6 +348,7 @@ private fun CrashesHomeScreen(
     onTabChange: (Int) -> Unit,
     onCrashClick: (Crash) -> Unit,
     onExceptionClick: (ExceptionInfo) -> Unit,
+    onDenialClick: (DenialInfo) -> Unit,
     onBack: () -> Unit,
 ) {
     val changes by repository.changes.collectAsState()
@@ -310,6 +358,9 @@ private fun CrashesHomeScreen(
     val exceptions by produceState<List<ExceptionInfo>?>(null, changes) {
         value = withContext(Dispatchers.IO) { repository.getExceptions() }
     }
+    val denials by produceState<List<DenialInfo>?>(null, changes) {
+        value = withContext(Dispatchers.IO) { repository.getDenials() }
+    }
     var confirmClear by remember { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -317,9 +368,18 @@ private fun CrashesHomeScreen(
     var showSort by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val onExceptions = tab == CrashesActivity.TAB_EXCEPTIONS
-    val hasItems = if (onExceptions) !exceptions.isNullOrEmpty() else !crashes.isNullOrEmpty()
+    val onDenials = tab == CrashesActivity.TAB_DENIALS
+    val hasItems = when (tab) {
+        CrashesActivity.TAB_EXCEPTIONS -> !exceptions.isNullOrEmpty()
+        CrashesActivity.TAB_DENIALS -> !denials.isNullOrEmpty()
+        else -> !crashes.isNullOrEmpty()
+    }
+    val searchable = (onExceptions || onDenials) && hasItems
+    val searchHint = stringResource(
+        if (onDenials) R.string.matlog_denials_search else R.string.matlog_exceptions_search
+    )
 
-    BackHandler(enabled = onExceptions && searching) {
+    BackHandler(enabled = searchable && searching) {
         searching = false
         query = ""
     }
@@ -330,14 +390,14 @@ private fun CrashesHomeScreen(
                 title = { Text(stringResource(R.string.matlog_crashes)) },
                 navigationIcon = { BackButton(onBack) },
                 actions = {
-                    if (onExceptions && !exceptions.isNullOrEmpty()) {
+                    if (searchable) {
                         MatlogIconButton(onClick = {
                             searching = !searching
                             if (!searching) query = ""
                         }) {
                             MatlogIcon(
                                 if (searching) R.drawable.ic_close else R.drawable.ic_search,
-                                contentDescription = stringResource(R.string.matlog_exceptions_search)
+                                contentDescription = searchHint
                             )
                         }
                         MatlogIconButton(onClick = { showSort = true }) {
@@ -362,7 +422,7 @@ private fun CrashesHomeScreen(
         Column(modifier = Modifier.padding(padding).fillMaxSize()) {
             PrimaryTabRow(selectedTabIndex = tab) {
                 Tab(
-                    selected = !onExceptions,
+                    selected = tab == CrashesActivity.TAB_CRASHES,
                     onClick = { onTabChange(CrashesActivity.TAB_CRASHES) },
                     text = { Text(stringResource(R.string.matlog_crashes)) },
                 )
@@ -371,23 +431,28 @@ private fun CrashesHomeScreen(
                     onClick = { onTabChange(CrashesActivity.TAB_EXCEPTIONS) },
                     text = { Text(stringResource(R.string.matlog_exceptions)) },
                 )
+                Tab(
+                    selected = onDenials,
+                    onClick = { onTabChange(CrashesActivity.TAB_DENIALS) },
+                    text = { Text(stringResource(R.string.matlog_denials)) },
+                )
             }
-            if (onExceptions) {
-                if (searching) {
-                    OutlinedTextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        leadingIcon = { MatlogIcon(R.drawable.ic_search, contentDescription = null) },
-                        placeholder = { Text(stringResource(R.string.matlog_exceptions_search)) },
-                        singleLine = true,
-                    )
-                }
-                ExceptionList(exceptions, query, sort, onExceptionClick)
-            } else {
-                CrashList(crashes, onCrashClick)
+            if (searchable && searching) {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    leadingIcon = { MatlogIcon(R.drawable.ic_search, contentDescription = null) },
+                    placeholder = { Text(searchHint) },
+                    singleLine = true,
+                )
+            }
+            when (tab) {
+                CrashesActivity.TAB_EXCEPTIONS -> ExceptionList(exceptions, query, sort, onExceptionClick)
+                CrashesActivity.TAB_DENIALS -> DenialList(denials, query, sort, onDenialClick)
+                else -> CrashList(crashes, onCrashClick)
             }
         }
     }
@@ -423,8 +488,11 @@ private fun CrashesHomeScreen(
             text = {
                 Text(
                     stringResource(
-                        if (onExceptions) R.string.matlog_exceptions_clear_all_message
-                        else R.string.matlog_crash_clear_all_message
+                        when (tab) {
+                            CrashesActivity.TAB_EXCEPTIONS -> R.string.matlog_exceptions_clear_all_message
+                            CrashesActivity.TAB_DENIALS -> R.string.matlog_denials_clear_all_message
+                            else -> R.string.matlog_crash_clear_all_message
+                        }
                     )
                 )
             },
@@ -432,7 +500,11 @@ private fun CrashesHomeScreen(
                 MatlogTextButton(onClick = {
                     confirmClear = false
                     scope.launch(Dispatchers.IO) {
-                        if (onExceptions) repository.dismissAllExceptions() else repository.dismissAll()
+                        when (tab) {
+                            CrashesActivity.TAB_EXCEPTIONS -> repository.dismissAllExceptions()
+                            CrashesActivity.TAB_DENIALS -> repository.dismissAllDenials()
+                            else -> repository.dismissAll()
+                        }
                     }
                 }) { Text(stringResource(android.R.string.ok)) }
             },
@@ -494,6 +566,81 @@ private fun ExceptionList(
             }
         }
     }
+}
+
+@Composable
+private fun DenialList(
+    denials: List<DenialInfo>?,
+    query: String,
+    sort: ExceptionSort,
+    onDenialClick: (DenialInfo) -> Unit,
+) {
+    val context = LocalContext.current
+    val shown = remember(denials, query, sort) {
+        denials.orEmpty()
+            .filter {
+                query.isBlank() || it.owner.contains(query, true) || it.process.contains(query, true) ||
+                    it.scontext.contains(query, true) || it.tcontext.contains(query, true) ||
+                    it.tclass.contains(query, true) || it.permissions.any { p -> p.contains(query, true) }
+            }
+            .let { list ->
+                when (sort) {
+                    ExceptionSort.LAST_SEEN -> list.sortedByDescending { it.lastSeen }
+                    ExceptionSort.COUNT -> list.sortedByDescending { it.count }
+                    ExceptionSort.APP -> list.sortedWith(
+                        compareBy<DenialInfo, String>(String.CASE_INSENSITIVE_ORDER) {
+                            CrashNotifier.appLabel(context, it.owner)
+                        }.thenByDescending { it.lastSeen }
+                    )
+                }
+            }
+    }
+    when {
+        denials == null -> Unit
+        denials.isEmpty() -> EmptyState(R.drawable.ic_shield, R.string.matlog_denials_empty)
+        else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+            items(shown, key = { it.id }) { denial ->
+                DenialListItem(denial, onClick = { onDenialClick(denial) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun DenialListItem(denial: DenialInfo, onClick: () -> Unit) {
+    val appInfo = rememberAppInfo(denial.owner)
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        leadingContent = {
+            AppIcon(appInfo.icon, if (denial.isApp) R.drawable.ic_bug_report else R.drawable.ic_terminal)
+        },
+        overlineContent = { Text(appInfo.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        headlineContent = {
+            Text("${denial.targetType}:${denial.tclass}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
+        supportingContent = {
+            Text(
+                listOfNotNull(
+                    denial.permissions.joinToString(" "),
+                    if (denial.permissive) stringResource(R.string.matlog_denial_permissive) else null,
+                    DateUtils.getRelativeTimeSpanString(denial.lastSeen).toString(),
+                ).joinToString(" · "),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
+        trailingContent = {
+            if (denial.muted) {
+                Text(
+                    stringResource(R.string.matlog_exception_muted),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                Badge { Text(stringResource(R.string.matlog_exception_count, denial.count)) }
+            }
+        },
+    )
 }
 
 @Composable
@@ -759,6 +906,121 @@ private fun ExceptionDetailsScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DenialDetailsScreen(
+    repository: CrashRepository,
+    denialId: Long,
+    onBack: () -> Unit,
+    onShare: (DenialInfo) -> Unit,
+    onExport: (DenialInfo) -> Unit,
+    onDelete: (DenialInfo) -> Unit,
+) {
+    val context = LocalContext.current
+    val changes by repository.changes.collectAsState()
+    val denial by produceState<DenialInfo?>(null, denialId, changes) {
+        value = withContext(Dispatchers.IO) { repository.getDenial(denialId) }
+    }
+    val current = denial
+    val appInfo = rememberAppInfo(current?.owner.orEmpty())
+    var menuOpen by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(if (current != null) appInfo.label else "", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                },
+                navigationIcon = { BackButton(onBack) },
+                actions = {
+                    if (current != null) {
+                        MatlogIconButton(onClick = { LogTextActions.copy(context, current.rule) }) {
+                            MatlogIcon(
+                                R.drawable.ic_code,
+                                contentDescription = stringResource(R.string.matlog_denial_copy_rule)
+                            )
+                        }
+                        MatlogIconButton(onClick = { onShare(current) }) {
+                            MatlogIcon(
+                                R.drawable.ic_share_white_24dp,
+                                contentDescription = stringResource(R.string.matlog_crash_share)
+                            )
+                        }
+                        Box {
+                            MatlogIconButton(onClick = { menuOpen = true }) {
+                                MatlogIcon(
+                                    R.drawable.ic_more_vert,
+                                    contentDescription = stringResource(R.string.matlog_more_options)
+                                )
+                            }
+                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                                MenuItem(R.string.matlog_denial_copy_log) {
+                                    menuOpen = false
+                                    LogTextActions.copy(context, current.log)
+                                }
+                                MenuItem(
+                                    if (current.muted) R.string.matlog_exception_unmute
+                                    else R.string.matlog_exception_mute
+                                ) {
+                                    menuOpen = false
+                                    scope.launch(Dispatchers.IO) {
+                                        repository.setDenialMuted(current.id, !current.muted)
+                                    }
+                                }
+                                MenuItem(R.string.matlog_export) {
+                                    menuOpen = false
+                                    onExport(current)
+                                }
+                                MenuItem(R.string.matlog_crash_delete) {
+                                    menuOpen = false
+                                    onDelete(current)
+                                }
+                            }
+                        }
+                    }
+                },
+            )
+        },
+    ) { padding ->
+        if (current == null) return@Scaffold
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+        ) {
+            ListItem(
+                leadingContent = {
+                    AppIcon(appInfo.icon, if (current.isApp) R.drawable.ic_bug_report else R.drawable.ic_terminal)
+                },
+                overlineContent = { Text(current.owner) },
+                headlineContent = { Text(current.rule, style = MaterialTheme.typography.logText) },
+                supportingContent = {
+                    Column {
+                        Text(stringResource(R.string.matlog_denial_source, current.scontext))
+                        Text(stringResource(R.string.matlog_denial_target, current.tcontext))
+                        if (current.process.isNotEmpty()) {
+                            Text(stringResource(R.string.matlog_denial_process, current.process))
+                        }
+                        Text(
+                            stringResource(
+                                R.string.matlog_exception_seen,
+                                current.count,
+                                DateUtils.getRelativeTimeSpanString(current.firstSeen).toString(),
+                                DateUtils.getRelativeTimeSpanString(current.lastSeen).toString(),
+                            )
+                        )
+                        if (current.permissive) Text(stringResource(R.string.matlog_denial_permissive))
+                        if (current.muted) Text(stringResource(R.string.matlog_exception_muted))
+                    }
+                },
+            )
+            LogText(current.log)
+        }
+    }
+}
+
 @Composable
 private fun MenuItem(labelRes: Int, onClick: () -> Unit) {
     DropdownMenuItem(text = { Text(stringResource(labelRes)) }, onClick = onClick)
@@ -803,12 +1065,12 @@ private fun EmptyState(icon: Int, textRes: Int) {
 }
 
 @Composable
-private fun AppIcon(icon: ImageBitmap?) {
+private fun AppIcon(icon: ImageBitmap?, fallback: Int = R.drawable.ic_bug_report) {
     if (icon != null) {
         Image(icon, contentDescription = null, modifier = Modifier.size(40.dp))
     } else {
         MatlogIcon(
-            R.drawable.ic_bug_report,
+            fallback,
             contentDescription = null,
             modifier = Modifier.size(40.dp).padding(8.dp),
         )

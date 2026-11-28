@@ -155,6 +155,20 @@
     <string name="matlog_exception_unmute">Unmute</string>
     <string name="matlog_exception_exclude_tag">Exclude tag</string>
     <string name="matlog_exception_share_subject">Exception in %1$s</string>
+    <string name="matlog_pref_denial_monitor" translatable="false">matlog_denial_monitor</string>
+    <string name="matlog_pref_denial_monitor_title">Track SELinux denials in background</string>
+    <string name="matlog_pref_denial_monitor_summary">Also record enforced SELinux denials while MatLog is closed. Uses more battery.</string>
+    <string name="matlog_denials">Denials</string>
+    <string name="matlog_denials_empty">No SELinux denials recorded. Denials appear here while the log is open, or in the background when enabled in settings.</string>
+    <string name="matlog_denials_clear_all_message">Remove all recorded SELinux denials?</string>
+    <string name="matlog_denials_search">Search denials</string>
+    <string name="matlog_denial_permissive">Permissive</string>
+    <string name="matlog_denial_source">Source: %1$s</string>
+    <string name="matlog_denial_target">Target: %1$s</string>
+    <string name="matlog_denial_process">Process: %1$s</string>
+    <string name="matlog_denial_copy_rule">Copy rule</string>
+    <string name="matlog_denial_copy_log">Copy log</string>
+    <string name="matlog_denial_share_subject">SELinux denials of %1$s</string>
     <string name="matlog_back">Back</string>
     <string name="matlog_more_options">More options</string>
     <string name="matlog_saved_searches">Saved searches</string>

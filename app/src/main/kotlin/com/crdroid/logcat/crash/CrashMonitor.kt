@@ -11,11 +11,12 @@ import androidx.preference.PreferenceManager
 import com.crdroid.logcat.R
 import com.crdroid.logcat.data.LogLine
 
-class CrashMonitor(context: Context, trackExceptions: Boolean = true) {
+class CrashMonitor(context: Context, trackExceptions: Boolean = true, trackDenials: Boolean = true) {
 
     private val appContext = context.applicationContext
     private val repository = CrashRepository.get(appContext)
     private val exceptions = if (trackExceptions) ExceptionTracker(appContext) else null
+    private val denials = if (trackDenials) DenialTracker(appContext) else null
 
     private val detector = CrashDetector { type, packageName, timestamp, lines, live ->
         val crash = Crash(
@@ -35,12 +36,14 @@ class CrashMonitor(context: Context, trackExceptions: Boolean = true) {
         val now = SystemClock.elapsedRealtime()
         detector.process(line, live, now)
         exceptions?.process(line, now)
+        denials?.process(line)
     }
 
     fun onIdle() = synchronized(detector) {
         val now = SystemClock.elapsedRealtime()
         detector.onIdle(now)
         exceptions?.onIdle(now)
+        denials?.onIdle(now)
     }
 
     companion object {

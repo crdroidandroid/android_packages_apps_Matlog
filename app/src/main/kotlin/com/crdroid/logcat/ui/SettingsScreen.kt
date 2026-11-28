@@ -182,6 +182,8 @@ private fun CrashSettings(prefs: SharedPreferences) {
     val monitor by prefs.booleanState(monitorKey, false)
     val exceptionsKey = stringResource(R.string.matlog_pref_exception_monitor)
     val exceptions by prefs.booleanState(exceptionsKey, false)
+    val denialsKey = stringResource(R.string.matlog_pref_denial_monitor)
+    val denials by prefs.booleanState(denialsKey, false)
 
     PreferenceGroup(title = stringResource(R.string.matlog_pref_cat_crashes)) {
         item {
@@ -221,6 +223,16 @@ private fun CrashSettings(prefs: SharedPreferences) {
                 checked = exceptions,
                 enabled = detection && monitor,
                 onCheckedChange = { prefs.edit { putBoolean(exceptionsKey, it) } },
+            )
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.matlog_pref_denial_monitor_title),
+                summary = stringResource(R.string.matlog_pref_denial_monitor_summary),
+                icon = R.drawable.ic_shield,
+                checked = denials,
+                enabled = detection && monitor,
+                onCheckedChange = { prefs.edit { putBoolean(denialsKey, it) } },
             )
         }
     }

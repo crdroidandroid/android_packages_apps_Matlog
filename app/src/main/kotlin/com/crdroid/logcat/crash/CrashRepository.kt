@@ -40,10 +40,38 @@ class CrashRepository private constructor(context: Context) :
             """.trimIndent()
         )
         createExceptionsTable(db)
+        createDenialsTable(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) createExceptionsTable(db)
+        if (oldVersion < 3) createDenialsTable(db)
+    }
+
+    private fun createDenialsTable(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE $DN_TABLE (
+                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $EX_FINGERPRINT TEXT NOT NULL UNIQUE,
+                $COL_PACKAGE TEXT NOT NULL,
+                $DN_IS_APP INTEGER NOT NULL,
+                $DN_PROCESS TEXT NOT NULL,
+                $DN_SCONTEXT TEXT NOT NULL,
+                $DN_TCONTEXT TEXT NOT NULL,
+                $DN_TCLASS TEXT NOT NULL,
+                $DN_PERMISSIONS TEXT NOT NULL,
+                $DN_PERMISSIVE INTEGER NOT NULL,
+                $EX_COUNT INTEGER NOT NULL,
+                $EX_FIRST_SEEN INTEGER NOT NULL,
+                $EX_LAST_SEEN INTEGER NOT NULL,
+                $EX_LAST_TIMESTAMP TEXT NOT NULL,
+                $COL_LOG TEXT NOT NULL,
+                $EX_MUTED INTEGER NOT NULL DEFAULT 0,
+                $COL_DISMISSED INTEGER NOT NULL DEFAULT 0
+            )
+            """.trimIndent()
+        )
     }
 
     private fun createExceptionsTable(db: SQLiteDatabase) {
@@ -74,17 +102,18 @@ class CrashRepository private constructor(context: Context) :
         if (!db.isReadOnly) {
             val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(DISMISSED_RETENTION_DAYS)
             db.delete(TABLE, "$COL_DISMISSED = 1 AND $COL_DETECTED_AT < ?", arrayOf(cutoff.toString()))
-            pruneExceptions(db)
+            pruneCounted(db, EX_TABLE)
+            pruneCounted(db, DN_TABLE)
         }
     }
 
-    // muted rows are kept so the exception stays muted
-    private fun pruneExceptions(db: SQLiteDatabase) {
+    // muted rows are kept so they stay muted
+    private fun pruneCounted(db: SQLiteDatabase, table: String) {
         val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(EXCEPTION_RETENTION_DAYS)
-        db.delete(EX_TABLE, "$EX_MUTED = 0 AND $EX_LAST_SEEN < ?", arrayOf(cutoff.toString()))
+        db.delete(table, "$EX_MUTED = 0 AND $EX_LAST_SEEN < ?", arrayOf(cutoff.toString()))
         db.execSQL(
-            "DELETE FROM $EX_TABLE WHERE $EX_MUTED = 0 AND $COL_ID NOT IN " +
-                "(SELECT $COL_ID FROM $EX_TABLE WHERE $EX_MUTED = 0 ORDER BY $EX_LAST_SEEN DESC LIMIT $MAX_EXCEPTIONS)"
+            "DELETE FROM $table WHERE $EX_MUTED = 0 AND $COL_ID NOT IN " +
+                "(SELECT $COL_ID FROM $table WHERE $EX_MUTED = 0 ORDER BY $EX_LAST_SEEN DESC LIMIT $MAX_EXCEPTIONS)"
         )
     }
 
@@ -160,13 +189,8 @@ class CrashRepository private constructor(context: Context) :
 
     fun dismissAllExceptions() = dismissExceptionsWhere("$COL_DISMISSED = 0", null)
 
-    private fun dismissExceptionsWhere(selection: String, args: Array<String>?) {
-        val values = ContentValues().apply {
-            put(COL_DISMISSED, 1)
-            put(COL_LOG, "")
-        }
-        if (writableDatabase.update(EX_TABLE, values, selection, args) > 0) notifyChanged()
-    }
+    private fun dismissExceptionsWhere(selection: String, args: Array<String>?) =
+        dismissCountedWhere(EX_TABLE, selection, args)
 
     private fun Cursor.toException(withLog: Boolean) = ExceptionInfo(
         id = getLong(0),
@@ -180,6 +204,118 @@ class CrashRepository private constructor(context: Context) :
         lastSeen = getLong(8),
         muted = getInt(9) != 0,
         log = if (withLog) getString(10) else "",
+    )
+
+    fun denialState(fingerprint: String): Pair<String, Boolean>? = readableDatabase.query(
+        DN_TABLE, arrayOf(EX_LAST_TIMESTAMP, EX_MUTED),
+        "$EX_FINGERPRINT = ?", arrayOf(fingerprint), null, null, null
+    ).use { cursor ->
+        if (cursor.moveToFirst()) cursor.getString(0) to (cursor.getInt(1) != 0) else null
+    }
+
+    // permissions and log lines add up until the denial is cleared
+    fun recordDenial(entry: DenialTracker.Pending) {
+        val event = entry.event
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            var permissions: Set<String> = entry.permissions
+            var lines: List<String> = entry.lines
+            var count = entry.count
+            var firstSeen = entry.firstSeen
+            var id = -1L
+            db.query(
+                DN_TABLE, arrayOf(COL_ID, DN_PERMISSIONS, COL_LOG, EX_COUNT, EX_FIRST_SEEN, EX_MUTED, COL_DISMISSED),
+                "$EX_FINGERPRINT = ?", arrayOf(event.fingerprint), null, null, null
+            ).use { cursor ->
+                if (!cursor.moveToFirst()) return@use
+                if (cursor.getInt(5) != 0) return
+                id = cursor.getLong(0)
+                if (cursor.getInt(6) == 0) {
+                    permissions = (cursor.getString(1).split(' ').filter { it.isNotEmpty() } + permissions).toSortedSet()
+                    lines = (cursor.getString(2).lines().filter { it.isNotEmpty() } + lines)
+                        .distinct().takeLast(MAX_DENIAL_LINES)
+                    count += cursor.getInt(3)
+                    firstSeen = cursor.getLong(4)
+                }
+            }
+            val values = ContentValues().apply {
+                put(COL_PACKAGE, event.owner)
+                put(DN_IS_APP, if (event.isApp) 1 else 0)
+                put(DN_PROCESS, event.process)
+                put(DN_SCONTEXT, event.scontext)
+                put(DN_TCONTEXT, event.tcontext)
+                put(DN_TCLASS, event.tclass)
+                put(DN_PERMISSIONS, permissions.sorted().joinToString(" "))
+                put(DN_PERMISSIVE, if (event.permissive) 1 else 0)
+                put(EX_COUNT, count)
+                put(EX_FIRST_SEEN, firstSeen)
+                put(EX_LAST_SEEN, entry.lastSeen)
+                put(EX_LAST_TIMESTAMP, event.timestamp)
+                put(COL_LOG, lines.joinToString("\n"))
+                put(COL_DISMISSED, 0)
+            }
+            if (id == -1L) {
+                values.put(EX_FINGERPRINT, event.fingerprint)
+                db.insert(DN_TABLE, null, values)
+            } else {
+                db.update(DN_TABLE, values, "$COL_ID = ?", arrayOf(id.toString()))
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun notifyDenialsChanged() = notifyChanged()
+
+    fun getDenials(): List<DenialInfo> = readableDatabase.query(
+        DN_TABLE, DENIAL_COLUMNS, "$COL_DISMISSED = 0", null, null, null, "$EX_LAST_SEEN DESC"
+    ).use { cursor ->
+        buildList {
+            while (cursor.moveToNext()) add(cursor.toDenial(withLog = false))
+        }
+    }
+
+    fun getDenial(id: Long): DenialInfo? = readableDatabase.query(
+        DN_TABLE, DENIAL_COLUMNS + COL_LOG, "$COL_ID = ? AND $COL_DISMISSED = 0", arrayOf(id.toString()),
+        null, null, null
+    ).use { cursor ->
+        if (cursor.moveToFirst()) cursor.toDenial(withLog = true) else null
+    }
+
+    fun setDenialMuted(id: Long, muted: Boolean) {
+        val values = ContentValues().apply { put(EX_MUTED, if (muted) 1 else 0) }
+        if (writableDatabase.update(DN_TABLE, values, "$COL_ID = ?", arrayOf(id.toString())) > 0) notifyChanged()
+    }
+
+    fun dismissDenial(id: Long) = dismissCountedWhere(DN_TABLE, "$COL_ID = ?", arrayOf(id.toString()))
+
+    fun dismissAllDenials() = dismissCountedWhere(DN_TABLE, "$COL_DISMISSED = 0", null)
+
+    private fun dismissCountedWhere(table: String, selection: String, args: Array<String>?) {
+        val values = ContentValues().apply {
+            put(COL_DISMISSED, 1)
+            put(COL_LOG, "")
+        }
+        if (writableDatabase.update(table, values, selection, args) > 0) notifyChanged()
+    }
+
+    private fun Cursor.toDenial(withLog: Boolean) = DenialInfo(
+        id = getLong(0),
+        owner = getString(1),
+        isApp = getInt(2) != 0,
+        process = getString(3),
+        scontext = getString(4),
+        tcontext = getString(5),
+        tclass = getString(6),
+        permissions = getString(7).split(' ').filter { it.isNotEmpty() },
+        permissive = getInt(8) != 0,
+        count = getInt(9),
+        firstSeen = getLong(10),
+        lastSeen = getLong(11),
+        muted = getInt(12) != 0,
+        log = if (withLog) getString(13) else "",
     )
 
     /** Returns the new row id, or -1 when this crash was already recorded. */
@@ -243,7 +379,7 @@ class CrashRepository private constructor(context: Context) :
 
     companion object {
         private const val DB_NAME = "crashes.db"
-        private const val DB_VERSION = 2
+        private const val DB_VERSION = 3
         private const val TABLE = "crashes"
         private const val COL_ID = "_id"
         private const val COL_TYPE = "type"
@@ -270,6 +406,20 @@ class CrashRepository private constructor(context: Context) :
         private val EXCEPTION_COLUMNS = arrayOf(
             COL_ID, COL_PACKAGE, EX_TAG, EX_EXCEPTION, EX_MESSAGE, EX_TOP_FRAME,
             EX_COUNT, EX_FIRST_SEEN, EX_LAST_SEEN, EX_MUTED,
+        )
+
+        private const val DN_TABLE = "denials"
+        private const val DN_IS_APP = "is_app"
+        private const val DN_PROCESS = "process"
+        private const val DN_SCONTEXT = "scontext"
+        private const val DN_TCONTEXT = "tcontext"
+        private const val DN_TCLASS = "tclass"
+        private const val DN_PERMISSIONS = "permissions"
+        private const val DN_PERMISSIVE = "permissive"
+        const val MAX_DENIAL_LINES = 50
+        private val DENIAL_COLUMNS = arrayOf(
+            COL_ID, COL_PACKAGE, DN_IS_APP, DN_PROCESS, DN_SCONTEXT, DN_TCONTEXT, DN_TCLASS,
+            DN_PERMISSIONS, DN_PERMISSIVE, EX_COUNT, EX_FIRST_SEEN, EX_LAST_SEEN, EX_MUTED,
         )
 
         @Volatile

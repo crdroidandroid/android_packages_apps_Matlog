@@ -30,7 +30,8 @@ class SettingsActivity : ComponentActivity() {
             }
             getString(R.string.matlog_pref_crash_detection),
             getString(R.string.matlog_pref_crash_monitor_service),
-            getString(R.string.matlog_pref_exception_monitor) -> CrashMonitorService.update(this)
+            getString(R.string.matlog_pref_exception_monitor),
+            getString(R.string.matlog_pref_denial_monitor) -> CrashMonitorService.update(this)
             PREF_SCRUBBER -> LogLine.isScrubberEnabled = PreferenceHelper.isScrubberEnabled(this)
         }
     }

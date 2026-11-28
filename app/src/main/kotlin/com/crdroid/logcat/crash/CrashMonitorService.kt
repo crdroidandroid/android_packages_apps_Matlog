@@ -38,7 +38,7 @@ class CrashMonitorService : Service() {
 
     @Volatile
     private var reader: LogcatReader? = null
-    private var trackingExceptions: Boolean? = null
+    private var tracking: Pair<Boolean, Boolean>? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -52,13 +52,13 @@ class CrashMonitorService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        // a changed exception setting needs a logcat with different filters
-        val trackExceptions = ExceptionTracker.isBackgroundEnabled(this)
-        if (job == null || trackExceptions != trackingExceptions) {
+        // a changed tracking setting needs a logcat with different filters
+        val wanted = ExceptionTracker.isBackgroundEnabled(this) to DenialTracker.isBackgroundEnabled(this)
+        if (job == null || wanted != tracking) {
             job?.cancel()
             reader?.killQuietly()
-            trackingExceptions = trackExceptions
-            job = scope.launch { monitor(trackExceptions) }
+            tracking = wanted
+            job = scope.launch { monitor(wanted.first, wanted.second) }
         }
         return START_STICKY
     }
@@ -71,9 +71,9 @@ class CrashMonitorService : Service() {
         super.onDestroy()
     }
 
-    private suspend fun monitor(trackExceptions: Boolean) {
-        val monitor = CrashMonitor(this, trackExceptions)
-        val filterSpecs = if (trackExceptions) EXCEPTION_FILTER_SPECS else CRASH_FILTER_SPECS
+    private suspend fun monitor(trackExceptions: Boolean, trackDenials: Boolean) {
+        val monitor = CrashMonitor(this, trackExceptions, trackDenials)
+        val filterSpecs = if (trackExceptions || trackDenials) WARNING_FILTER_SPECS else CRASH_FILTER_SPECS
         val idleJob = scope.launch {
             while (isActive) {
                 delay(IDLE_CHECK_MS)
@@ -161,8 +161,8 @@ class CrashMonitorService : Service() {
             "*:S",
         )
 
-        // apps log caught exceptions at warning level and above
-        private val EXCEPTION_FILTER_SPECS = listOf("*:W")
+        // caught exceptions and enforced denials are logged at warning level and above
+        private val WARNING_FILTER_SPECS = listOf("*:W")
 
         fun isEnabled(context: Context): Boolean =
             PreferenceManager.getDefaultSharedPreferences(context).getBoolean(
