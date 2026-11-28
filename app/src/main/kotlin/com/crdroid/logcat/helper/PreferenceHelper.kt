@@ -71,6 +71,7 @@ object PreferenceHelper {
 
     fun setDisplayLimitPreference(context: Context, value: Int) {
         prefs(context).edit { putString(context.getString(R.string.pref_display_limit), value.toString()) }
+        displayLimit = value
     }
 
     fun setLogLinePeriodPreference(context: Context, value: Int) {

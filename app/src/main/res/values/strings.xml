@@ -127,7 +127,6 @@
         <item quantity="one">Log too large; showing last <xliff:g example="1" id="lines">%1$d</xliff:g> line.</item>
         <item quantity="other">Log too large; showing last <xliff:g example="1" id="lines">%1$d</xliff:g> lines.</item>
     </plurals>
-    <string name="toast_pref_changed_restart_required">Setting updated. Restart MatLog to see the changes.</string>
     <string name="toast_request_root">MatLog requires root (superuser) access to read logs.</string>
     <string name="toast_started_select_partial">Select Partial mode enabled</string>
     <string name="unable_to_save_log">Unable to save log. Did you enter a valid filename?</string>

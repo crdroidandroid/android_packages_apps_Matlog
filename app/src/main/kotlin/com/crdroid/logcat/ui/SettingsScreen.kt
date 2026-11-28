@@ -6,7 +6,6 @@
 package com.crdroid.logcat.ui
 
 import android.content.SharedPreferences
-import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
@@ -260,10 +259,7 @@ private fun AdvancedSettings(prefs: SharedPreferences) {
                 value = limit.toString(),
                 keyboardType = KeyboardType.Number,
                 validate = { if (it.toIntOrNull() in MIN_DISPLAY_LIMIT..MAX_DISPLAY_LIMIT) null else limitError },
-                onValueChange = {
-                    PreferenceHelper.setDisplayLimitPreference(context, it.toInt())
-                    Toast.makeText(context, R.string.toast_pref_changed_restart_required, Toast.LENGTH_LONG).show()
-                },
+                onValueChange = { PreferenceHelper.setDisplayLimitPreference(context, it.toInt()) },
             )
         }
         item {

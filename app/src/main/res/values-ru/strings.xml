@@ -97,7 +97,6 @@
         <item quantity="one">Журнал слишком большой; показывается <xliff:g example="1" id="lines">%1$d</xliff:g> последняя строка.</item>
         <item quantity="other">Журнал слишком большой; показываются последние <xliff:g example="1" id="lines">%1$d</xliff:g> строк.</item>
     </plurals>
-    <string name="toast_pref_changed_restart_required">Настройка обновлена. Перезапустите MatLog для просмотра изменений.</string>
     <string name="toast_request_root">MatLog требует root (суперпользователь) для чтения журналов.</string>
     <string name="toast_started_select_partial">Режим частичного выбора включен</string>
     <string name="unable_to_save_log">Не удалось сохранить журнал. Вы ввели допустимое имя файла?</string>
