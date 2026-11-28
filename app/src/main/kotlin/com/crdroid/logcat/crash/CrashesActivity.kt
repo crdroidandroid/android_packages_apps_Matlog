@@ -588,10 +588,7 @@ private fun CrashDetailsScreen(
                 navigationIcon = { BackButton(onBack) },
                 actions = {
                     if (current != null) {
-                        MatlogIconButton(onClick = {
-                            CrashActionReceiver.copyToClipboard(context, current)
-                            Toast.makeText(context, R.string.matlog_crash_copied, Toast.LENGTH_SHORT).show()
-                        }) {
+                        MatlogIconButton(onClick = { CrashActionReceiver.copyToClipboard(context, current) }) {
                             MatlogIcon(
                                 R.drawable.ic_copy,
                                 contentDescription = stringResource(R.string.matlog_crash_copy)

@@ -10,7 +10,6 @@
     <string name="matlog_log_level_wtf">Que falha terrível</string>
     <string name="matlog_add_filter">Adicionar Filtro</string>
     <string name="matlog_add_filter_ellipsis">Adicionar Filtro</string>
-    <string name="matlog_copied_to_clipboard">Copiado para a área de transferência.</string>
     <string name="matlog_copy_to_clipboard">Copiar para área de transferência</string>
     <string name="matlog_default_in_parens">(Padrão)</string>
     <string name="matlog_delete">Apagar</string>

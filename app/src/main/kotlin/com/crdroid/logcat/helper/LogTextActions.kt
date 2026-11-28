@@ -20,20 +20,14 @@ import kotlinx.coroutines.withContext
 
 object LogTextActions {
 
+    // the system confirms a copy itself, so only a failure is reported
     fun copy(context: Context, text: String) {
-        val clipboard = context.getSystemService(ClipboardManager::class.java)
-        val copied = try {
-            clipboard.setPrimaryClip(ClipData.newPlainText(null, text))
-            true
+        try {
+            context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, text))
         } catch (e: RuntimeException) {
             // clip larger than the binder transaction limit
-            false
+            Toast.makeText(context, R.string.matlog_copy_too_large, Toast.LENGTH_SHORT).show()
         }
-        Toast.makeText(
-            context,
-            if (copied) R.string.matlog_copied_to_clipboard else R.string.matlog_copy_too_large,
-            Toast.LENGTH_SHORT
-        ).show()
     }
 
     // shared as a file, the same way as a normal log

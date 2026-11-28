@@ -10,7 +10,6 @@
     <string name="matlog_log_level_wtf">Sıra Dışı</string>
     <string name="matlog_add_filter">Filtre İlâve Et</string>
     <string name="matlog_add_filter_ellipsis">Filtre İlâve Et…</string>
-    <string name="matlog_copied_to_clipboard">Panoya kopyalandı.</string>
     <string name="matlog_copy_to_clipboard">Panoya kopyala</string>
     <string name="matlog_default_in_parens">(Varsayılan)</string>
     <string name="matlog_delete">Sil</string>

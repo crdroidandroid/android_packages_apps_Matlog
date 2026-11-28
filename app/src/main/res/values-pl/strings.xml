@@ -11,7 +11,6 @@
     <string name="matlog_log_level_wtf">Poważne awarje</string>
     <string name="matlog_add_filter">Dodaj filtr</string>
     <string name="matlog_add_filter_ellipsis">Dodaj filtr…</string>
-    <string name="matlog_copied_to_clipboard">Skopiowano do schowka.</string>
     <string name="matlog_copy_to_clipboard">Kopiuj do schowka</string>
     <string name="matlog_default_in_parens">(Domyślnie)</string>
     <string name="matlog_delete">Usuń</string>

@@ -10,7 +10,6 @@
     <string name="matlog_log_level_wtf">Aké strašné zlyhanie</string>
     <string name="matlog_add_filter">Pridať filter</string>
     <string name="matlog_add_filter_ellipsis">Pridať filter…</string>
-    <string name="matlog_copied_to_clipboard">Skopírované do schránky.</string>
     <string name="matlog_copy_to_clipboard">Skopírovať do schránky</string>
     <string name="matlog_default_in_parens">(Predvolené)</string>
     <string name="matlog_delete">Vymazať</string>

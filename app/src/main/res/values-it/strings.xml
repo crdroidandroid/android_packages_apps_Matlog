@@ -10,7 +10,6 @@
     <string name="matlog_log_level_wtf">Che Terribile Errore</string>
     <string name="matlog_add_filter">Aggiungi Filtro</string>
     <string name="matlog_add_filter_ellipsis">Aggiungi Filtro…</string>
-    <string name="matlog_copied_to_clipboard">Copiato negli appunti.</string>
     <string name="matlog_copy_to_clipboard">Copia negli appunti</string>
     <string name="matlog_default_in_parens">(Predefinito)</string>
     <string name="matlog_delete">Elimina</string>

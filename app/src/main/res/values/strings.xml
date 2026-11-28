@@ -38,7 +38,6 @@
     <string name="matlog_log_level_wtf">What a Terrible Failure</string>
     <string name="matlog_add_filter">Add Filter</string>
     <string name="matlog_add_filter_ellipsis">Add Filter…</string>
-    <string name="matlog_copied_to_clipboard">Copied to clipboard.</string>
     <string name="matlog_copy_to_clipboard">Copy to clipboard</string>
     <string name="matlog_default_in_parens">(Default)</string>
     <string name="matlog_delete">Delete</string>
@@ -130,7 +129,6 @@
     <string name="matlog_crash_channel_name">Crashes</string>
     <string name="matlog_crash_channel_description">Alerts when an app crashes or stops responding</string>
     <string name="matlog_crash_copy">Copy</string>
-    <string name="matlog_crash_copied">Crash log copied</string>
     <string name="matlog_crash_share">Share</string>
     <string name="matlog_crash_share_subject">Crash log of %1$s</string>
     <string name="matlog_crash_share_failed">Unable to share the crash log</string>

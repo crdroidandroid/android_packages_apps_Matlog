@@ -11,7 +11,6 @@
     <string name="matlog_log_level_wtf">Какая ужасная ошибка</string>
     <string name="matlog_add_filter">Добавить фильтр</string>
     <string name="matlog_add_filter_ellipsis">Добавить фильтр…</string>
-    <string name="matlog_copied_to_clipboard">Скопировано в буфер обмена.</string>
     <string name="matlog_copy_to_clipboard">Копировать в буфер</string>
     <string name="matlog_default_in_parens">(По умолчанию)</string>
     <string name="matlog_delete">Удалить</string>
@@ -103,7 +102,6 @@
     <string name="matlog_crash_channel_name">Сбои</string>
     <string name="matlog_crash_channel_description">Оповещения о сбоях или зависаниях приложений</string>
     <string name="matlog_crash_copy">Копировать</string>
-    <string name="matlog_crash_copied">Журнал сбоя скопирован</string>
     <string name="matlog_crash_share">Поделиться</string>
     <string name="matlog_crash_share_subject">Журнал сбоев %1$s</string>
     <string name="matlog_crash_share_failed">Не удалось поделиться отчётом о сбое</string>

@@ -10,7 +10,6 @@
     <string name="matlog_log_level_wtf">なんとひどい失敗だ</string>
     <string name="matlog_add_filter">フィルターの追加</string>
     <string name="matlog_add_filter_ellipsis">フィルターの追加…</string>
-    <string name="matlog_copied_to_clipboard">クリップボードにコピーしました</string>
     <string name="matlog_copy_to_clipboard">クリップボードにコピー</string>
     <string name="matlog_default_in_parens">(既定)</string>
     <string name="matlog_delete">削除</string>
