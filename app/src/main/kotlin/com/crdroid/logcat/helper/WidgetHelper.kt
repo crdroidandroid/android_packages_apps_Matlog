@@ -48,12 +48,12 @@ object WidgetHelper {
             )
             setContentDescription(
                 R.id.record_badge_image_view,
-                context.getString(if (running) R.string.matlog_stop else R.string.record_log),
+                context.getString(if (running) R.string.matlog_stop else R.string.matlog_record_log),
             )
             if (layout == R.layout.widget_recording_wide) {
                 setTextViewText(
                     R.id.record_label,
-                    context.getString(if (running) R.string.widget_status_recording else R.string.start_recording_log),
+                    context.getString(if (running) R.string.matlog_widget_status_recording else R.string.matlog_start_recording_log),
                 )
             }
             setOnClickPendingIntent(android.R.id.background, pendingIntent)

@@ -61,27 +61,27 @@ object PreferenceHelper {
 
     fun getDisplayLimitPreference(context: Context): Int {
         if (displayLimit == -1) {
-            displayLimit = intPreference(context, R.string.pref_display_limit, R.string.pref_display_limit_default)
+            displayLimit = intPreference(context, R.string.matlog_pref_display_limit, R.string.matlog_pref_display_limit_default)
         }
         return displayLimit
     }
 
     fun getLogLinePeriodPreference(context: Context): Int =
-        intPreference(context, R.string.pref_log_line_period, R.string.pref_log_line_period_default)
+        intPreference(context, R.string.matlog_pref_log_line_period, R.string.matlog_pref_log_line_period_default)
 
     fun setDisplayLimitPreference(context: Context, value: Int) {
-        prefs(context).edit { putString(context.getString(R.string.pref_display_limit), value.toString()) }
+        prefs(context).edit { putString(context.getString(R.string.matlog_pref_display_limit), value.toString()) }
         displayLimit = value
     }
 
     fun setLogLinePeriodPreference(context: Context, value: Int) {
-        prefs(context).edit { putString(context.getString(R.string.pref_log_line_period), value.toString()) }
+        prefs(context).edit { putString(context.getString(R.string.matlog_pref_log_line_period), value.toString()) }
     }
 
     fun getDefaultLogLevelPreference(context: Context): Char {
         defaultLogLevel?.let { return it }
-        val verbose = context.getString(R.string.log_level_value_verbose)
-        val level = prefs(context).getString(context.getString(R.string.pref_default_log_level), verbose)
+        val verbose = context.getString(R.string.matlog_log_level_value_verbose)
+        val level = prefs(context).getString(context.getString(R.string.matlog_pref_default_log_level), verbose)
             ?.firstOrNull() ?: verbose[0]
         defaultLogLevel = level
         return level
@@ -90,14 +90,14 @@ object PreferenceHelper {
     fun getTextSizePreference(context: Context): Float {
         if (textSize == -1f) {
             val value = prefs(context).getString(
-                context.getString(R.string.pref_text_size),
-                context.getString(R.string.text_size_medium_value),
+                context.getString(R.string.matlog_pref_text_size),
+                context.getString(R.string.matlog_text_size_medium_value),
             )
             val dimen = when (value) {
-                context.getString(R.string.text_size_xsmall_value) -> R.dimen.text_size_xsmall
-                context.getString(R.string.text_size_small_value) -> R.dimen.text_size_small
-                context.getString(R.string.text_size_medium_value) -> R.dimen.text_size_medium
-                context.getString(R.string.text_size_large_value) -> R.dimen.text_size_large
+                context.getString(R.string.matlog_text_size_xsmall_value) -> R.dimen.text_size_xsmall
+                context.getString(R.string.matlog_text_size_small_value) -> R.dimen.text_size_small
+                context.getString(R.string.matlog_text_size_medium_value) -> R.dimen.text_size_medium
+                context.getString(R.string.matlog_text_size_large_value) -> R.dimen.text_size_large
                 else -> R.dimen.text_size_xlarge
             }
             textSize = context.resources.getDimension(dimen)
@@ -106,18 +106,18 @@ object PreferenceHelper {
     }
 
     fun getExpandedByDefaultPreference(context: Context): Boolean =
-        prefs(context).getBoolean(context.getString(R.string.pref_expanded_by_default), false)
+        prefs(context).getBoolean(context.getString(R.string.matlog_pref_expanded_by_default), false)
 
     fun getBuffers(context: Context): Set<String> {
-        val default = context.resources.getStringArray(R.array.pref_buffer_choice_values).toSet()
-        return prefs(context).getStringSet(context.getString(R.string.pref_buffer), default) ?: default
+        val default = context.resources.getStringArray(R.array.matlog_pref_buffer_choice_values).toSet()
+        return prefs(context).getStringSet(context.getString(R.string.matlog_pref_buffer), default) ?: default
     }
 
     fun getIncludeDeviceInfoPreference(context: Context): Boolean =
-        prefs(context).getBoolean(context.getString(R.string.pref_include_device_info), true)
+        prefs(context).getBoolean(context.getString(R.string.matlog_pref_include_device_info), true)
 
     fun setIncludeDeviceInfoPreference(context: Context, value: Boolean) {
-        prefs(context).edit { putBoolean(context.getString(R.string.pref_include_device_info), value) }
+        prefs(context).edit { putBoolean(context.getString(R.string.matlog_pref_include_device_info), value) }
     }
 
     fun isScrubberEnabled(context: Context): Boolean = prefs(context).getBoolean(PREF_SCRUBBER, false)

@@ -63,7 +63,7 @@ object LogcatOverflowMenu {
     ) {
         show(toolbar, anchorItemId, onItemSelected, listOf(
             listOfNotNull(
-                MenuEntry(R.id.menu_log_level, R.string.log_level, R.drawable.ic_tune),
+                MenuEntry(R.id.menu_log_level, R.string.matlog_log_level, R.drawable.ic_tune),
                 MenuEntry(R.id.menu_saved_searches, R.string.matlog_saved_searches, R.drawable.ic_saved_search),
                 if (kernelAvailable) {
                     MenuEntry(R.id.menu_kernel_log, R.string.matlog_kernel_log, R.drawable.ic_terminal, kernelMode)
@@ -96,19 +96,19 @@ object LogcatOverflowMenu {
     fun showLogLine(row: View, filterable: Boolean, onItemSelected: (Int) -> Unit) {
         show(row, onItemSelected, listOfNotNull(
             listOf(
-                MenuEntry(LogLineViewHolder.CONTEXT_MENU_COPY_ID, R.string.copy_to_clipboard, R.drawable.ic_copy),
+                MenuEntry(LogLineViewHolder.CONTEXT_MENU_COPY_ID, R.string.matlog_copy_to_clipboard, R.drawable.ic_copy),
                 MenuEntry(LogLineViewHolder.CONTEXT_MENU_SELECT, R.string.matlog_select, R.drawable.ic_select_all),
             ),
             if (filterable) listOf(
-                MenuEntry(LogLineViewHolder.CONTEXT_MENU_FILTER_ID, R.string.filter_choice, R.drawable.ic_search),
+                MenuEntry(LogLineViewHolder.CONTEXT_MENU_FILTER_ID, R.string.matlog_filter_choice, R.drawable.ic_search),
                 MenuEntry(LogLineViewHolder.CONTEXT_MENU_INCLUDE_FILTER, R.string.matlog_filter_from_line_include,
                     R.drawable.ic_filter),
                 MenuEntry(LogLineViewHolder.CONTEXT_MENU_EXCLUDE_FILTER, R.string.matlog_filter_from_line_exclude,
                     R.drawable.ic_filter_alt_off),
             ) else null,
             listOf(
-                MenuEntry(LogLineViewHolder.CONTEXT_MENU_EXPAND_ALL, R.string.expand_or_collapse_all, R.drawable.ic_unfold_more),
-                MenuEntry(LogLineViewHolder.CONTEXT_MENU_CLEAR, R.string.clear, R.drawable.ic_clear_all),
+                MenuEntry(LogLineViewHolder.CONTEXT_MENU_EXPAND_ALL, R.string.matlog_expand_or_collapse_all, R.drawable.ic_unfold_more),
+                MenuEntry(LogLineViewHolder.CONTEXT_MENU_CLEAR, R.string.matlog_clear, R.drawable.ic_clear_all),
             ),
         ))
     }

@@ -31,7 +31,7 @@ object LogTextActions {
         }
         Toast.makeText(
             context,
-            if (copied) R.string.copied_to_clipboard else R.string.matlog_copy_too_large,
+            if (copied) R.string.matlog_copied_to_clipboard else R.string.matlog_copy_too_large,
             Toast.LENGTH_SHORT
         ).show()
     }

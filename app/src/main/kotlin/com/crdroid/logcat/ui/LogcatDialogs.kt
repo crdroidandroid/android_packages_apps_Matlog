@@ -61,13 +61,13 @@ object LogcatDialogs {
                 dismiss()
                 onSearch(query)
             }
-            MatlogDialog(onDismiss = dismiss, icon = R.drawable.ic_filter, title = stringResource(R.string.filter_choice)) {
+            MatlogDialog(onDismiss = dismiss, icon = R.drawable.ic_filter, title = stringResource(R.string.matlog_filter_choice)) {
                 ActionRow(
-                    label = stringResource(R.string.matlog_search_by_item, stringResource(R.string.filter_choice_tag), tag),
+                    label = stringResource(R.string.matlog_search_by_item, stringResource(R.string.matlog_filter_choice_tag), tag),
                     icon = R.drawable.ic_label,
                 ) { search(SearchCriteria.TAG_KEYWORD + if (' ' in tag) "\"$tag\"" else tag) }
                 ActionRow(
-                    label = stringResource(R.string.matlog_search_by_item, stringResource(R.string.filter_choice_pid), pid.toString()),
+                    label = stringResource(R.string.matlog_search_by_item, stringResource(R.string.matlog_filter_choice_pid), pid.toString()),
                     icon = R.drawable.ic_numbers,
                 ) { search(SearchCriteria.PID_KEYWORD + pid) }
             }
@@ -79,7 +79,7 @@ object LogcatDialogs {
         ComposeDialogs.show(activity) { dismiss ->
             ChoiceDialog(
                 icon = R.drawable.ic_tune,
-                title = stringResource(R.string.log_level),
+                title = stringResource(R.string.matlog_log_level),
                 options = labels,
                 selected = selected,
                 onDismiss = dismiss,
@@ -103,7 +103,7 @@ object LogcatDialogs {
             MatlogDialog(
                 onDismiss = dismiss,
                 icon = if (zip) R.drawable.ic_save_zip else R.drawable.ic_share_white_24dp,
-                title = stringResource(if (zip) R.string.save_log_zip else R.string.share_log),
+                title = stringResource(if (zip) R.string.matlog_save_log_zip else R.string.matlog_share_log),
                 confirmButton = {
                     DialogButton(android.R.string.ok, {
                         dismiss()
@@ -112,7 +112,7 @@ object LogcatDialogs {
                 },
             ) {
                 if (zip) DialogMessage(stringResource(R.string.matlog_save_zip_summary))
-                SwitchRow(stringResource(R.string.text_include_device_info), include) {
+                SwitchRow(stringResource(R.string.matlog_text_include_device_info), include) {
                     include = it
                     PreferenceHelper.setIncludeDeviceInfoPreference(activity, it)
                 }
@@ -124,7 +124,7 @@ object LogcatDialogs {
         ComposeDialogs.show(activity) { dismiss ->
             FilenameDialog(
                 icon = R.drawable.ic_save,
-                title = stringResource(R.string.save_log),
+                title = stringResource(R.string.matlog_save_log),
                 filename = filename,
                 onDismiss = dismiss,
                 onFilename = onSave,
@@ -164,7 +164,7 @@ private fun SavedSearchesDialog(
         icon = R.drawable.ic_saved_search,
         title = stringResource(R.string.matlog_saved_searches),
     ) {
-        DialogMessage(stringResource(R.string.message_filters))
+        DialogMessage(stringResource(R.string.matlog_message_filters))
         filters.forEach { filter ->
             SavedSearchRow(
                 text = filter.text,
@@ -178,7 +178,7 @@ private fun SavedSearchesDialog(
                 },
             )
         }
-        ActionRow(stringResource(R.string.add_filter_ellipsis), R.drawable.ic_add) { adding = true }
+        ActionRow(stringResource(R.string.matlog_add_filter_ellipsis), R.drawable.ic_add) { adding = true }
     }
     if (adding) {
         AddSearchDialog(suggestions, onDismiss = { adding = false }) { text ->
@@ -215,7 +215,7 @@ private fun SavedSearchRow(text: String, onClick: () -> Unit, onDelete: () -> Un
             modifier = Modifier.weight(1f),
         )
         MatlogIconButton(onClick = onDelete) {
-            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.delete))
+            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.matlog_delete))
         }
     }
 }
@@ -231,14 +231,14 @@ private fun AddSearchDialog(suggestions: List<String>, onDismiss: () -> Unit, on
     MatlogDialog(
         onDismiss = onDismiss,
         icon = R.drawable.ic_add,
-        title = stringResource(R.string.add_filter),
+        title = stringResource(R.string.matlog_add_filter),
         confirmButton = { DialogButton(android.R.string.ok, submit) },
     ) {
         SuggestionTextField(
             value = text,
             onValueChange = { text = it },
             suggestions = suggestions,
-            label = stringResource(R.string.text_filter_text),
+            label = stringResource(R.string.matlog_text_filter_text),
             modifier = Modifier.focusRequester(focusRequester),
             onDone = submit,
         )

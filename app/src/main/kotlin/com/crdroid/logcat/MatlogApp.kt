@@ -32,7 +32,7 @@ class MatlogApp : Application() {
             manager.createNotificationChannel(
                 NotificationChannel(
                     NOTIFICATION_CHANNEL_ID,
-                    getString(R.string.channel_name),
+                    getString(R.string.matlog_channel_name),
                     NotificationManager.IMPORTANCE_LOW,
                 )
             )

@@ -85,7 +85,7 @@ private fun RecordLogDialog(
 
     FilenameDialog(
         icon = R.drawable.ic_record,
-        title = stringResource(R.string.record_log),
+        title = stringResource(R.string.matlog_record_log),
         filename = defaultFilename,
         onDismiss = { if (!starting) onDismiss() },
         onFilename = {
@@ -94,7 +94,7 @@ private fun RecordLogDialog(
         },
     ) {
         Spacer(Modifier.height(8.dp))
-        ActionRow(stringResource(R.string.text_filter_ellipsis), R.drawable.ic_filter) { editingFilter = true }
+        ActionRow(stringResource(R.string.matlog_text_filter_ellipsis), R.drawable.ic_filter) { editingFilter = true }
     }
     if (editingFilter) {
         RecordingFilterDialog(query, level, suggestions, onDismiss = { editingFilter = false }) { newQuery, newLevel ->
@@ -114,7 +114,7 @@ private fun RecordingFilterDialog(
     onDone: (query: String, level: String) -> Unit,
 ) {
     val context = LocalContext.current
-    val values = stringArrayResource(R.array.log_levels_values)
+    val values = stringArrayResource(R.array.matlog_log_levels_values)
     val labels = remember { DialogHelper.logLevelLabels(context).toList() }
     var text by remember { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
     var selected by remember { mutableStateOf(values.indexOf(level).coerceAtLeast(0)) }
@@ -122,19 +122,19 @@ private fun RecordingFilterDialog(
     MatlogDialog(
         onDismiss = onDismiss,
         icon = R.drawable.ic_filter,
-        title = stringResource(R.string.title_filter),
+        title = stringResource(R.string.matlog_title_filter),
         confirmButton = { DialogButton(android.R.string.ok, submit) },
     ) {
         SuggestionTextField(
             value = text,
             onValueChange = { text = it },
             suggestions = suggestions,
-            label = stringResource(R.string.text_filter_text),
+            label = stringResource(R.string.matlog_text_filter_text),
             onDone = submit,
         )
         Spacer(Modifier.height(12.dp))
         DropdownField(
-            label = stringResource(R.string.log_level),
+            label = stringResource(R.string.matlog_log_level),
             options = labels,
             selected = selected,
             onSelect = { selected = it },

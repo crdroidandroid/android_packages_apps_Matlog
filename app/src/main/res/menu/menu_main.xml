@@ -4,24 +4,24 @@
 
     <item
         android:id="@+id/menu_send_log_zip"
-        android:alphabeticShortcut="@string/share_log"
+        android:alphabeticShortcut="@string/matlog_share_log"
         android:icon="@drawable/ic_share_white_24dp"
-        android:title="@string/share_log"
+        android:title="@string/matlog_share_log"
         app:showAsAction="always"/>
 
     <item
         android:id="@+id/menu_filters"
-        android:alphabeticShortcut="@string/title_filters"
-        android:title="@string/title_filters"
+        android:alphabeticShortcut="@string/matlog_title_filters"
+        android:title="@string/matlog_title_filters"
         android:icon="@drawable/ic_filter"
         app:showAsAction="always"/>
 
 
     <item
         android:id="@+id/menu_settings"
-        android:alphabeticShortcut="@string/settings"
+        android:alphabeticShortcut="@string/matlog_settings"
         android:icon="@drawable/ic_settings"
-        android:title="@string/settings"
+        android:title="@string/matlog_settings"
         app:showAsAction="always"/>
 
 </menu>

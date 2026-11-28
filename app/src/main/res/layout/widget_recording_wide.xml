@@ -19,7 +19,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="@drawable/bg_widget_button_idle"
-        android:contentDescription="@string/record_log"
+        android:contentDescription="@string/matlog_record_log"
         android:padding="12dp"
         android:src="@drawable/ic_widget_record" />
 
@@ -32,7 +32,7 @@
         android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
         android:maxLines="1"
-        android:text="@string/start_recording_log"
+        android:text="@string/matlog_start_recording_log"
         android:textColor="@color/matlog_widget_label"
         android:textSize="16sp" />
 

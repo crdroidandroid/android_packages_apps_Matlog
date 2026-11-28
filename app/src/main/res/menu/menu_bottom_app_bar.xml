@@ -4,30 +4,30 @@
 
     <item
         android:id="@+id/menu_record_log"
-        android:alphabeticShortcut="@string/start_recording_log"
-        android:title="@string/start_recording_log"
+        android:alphabeticShortcut="@string/matlog_start_recording_log"
+        android:title="@string/matlog_start_recording_log"
         android:icon="@drawable/ic_record"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_save_log_zip"
-        android:alphabeticShortcut="@string/save_log_zip"
+        android:alphabeticShortcut="@string/matlog_save_log_zip"
         android:icon="@drawable/ic_save_zip"
-        android:title="@string/save_log_zip"
+        android:title="@string/matlog_save_log_zip"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_open_log"
-        android:alphabeticShortcut="@string/open"
+        android:alphabeticShortcut="@string/matlog_open"
         android:icon="@drawable/ic_file_open"
-        android:title="@string/open"
+        android:title="@string/matlog_open"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_save_log"
-        android:alphabeticShortcut="@string/save"
+        android:alphabeticShortcut="@string/matlog_save"
         android:icon="@drawable/ic_save"
-        android:title="@string/save"
+        android:title="@string/matlog_save"
         app:showAsAction="always" />
 
     <item

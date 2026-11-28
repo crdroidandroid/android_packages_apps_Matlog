@@ -42,7 +42,7 @@ class LogcatReader private constructor(private val process: Process) : LineReade
 
         // everything logcat still holds, across all buffers
         fun dumpAll(context: Context): List<CharSequence> {
-            val buffers = context.resources.getStringArray(R.array.pref_buffer_choice_values).toList()
+            val buffers = context.resources.getStringArray(R.array.matlog_pref_buffer_choice_values).toList()
             return try {
                 val process = ProcessBuilder(LogcatHelper.buildArgs(buffers, dump = true))
                     .redirectError(ProcessBuilder.Redirect.to(File("/dev/null")))

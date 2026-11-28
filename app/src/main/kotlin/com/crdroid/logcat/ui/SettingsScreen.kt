@@ -39,7 +39,7 @@ const val PREF_SCRUBBER = "scrubber"
 fun SettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
-    SettingsScaffold(title = stringResource(R.string.settings), onBack = onBack) {
+    SettingsScaffold(title = stringResource(R.string.matlog_settings), onBack = onBack) {
         AppearanceSettings(prefs)
         ConfigurationSettings(prefs)
         CrashSettings(prefs)
@@ -49,9 +49,9 @@ fun SettingsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun AppearanceSettings(prefs: SharedPreferences) {
-    val textSizeKey = stringResource(R.string.pref_text_size)
-    val textSize by prefs.stringState(textSizeKey, stringResource(R.string.text_size_medium_value))
-    val expandedKey = stringResource(R.string.pref_expanded_by_default)
+    val textSizeKey = stringResource(R.string.matlog_pref_text_size)
+    val textSize by prefs.stringState(textSizeKey, stringResource(R.string.matlog_text_size_medium_value))
+    val expandedKey = stringResource(R.string.matlog_pref_expanded_by_default)
     val expanded by prefs.booleanState(expandedKey, false)
     val columnsKey = stringResource(R.string.matlog_pref_log_columns)
     val columnOptions = options(R.array.matlog_log_columns, R.array.matlog_log_columns_values)
@@ -66,20 +66,20 @@ private fun AppearanceSettings(prefs: SharedPreferences) {
     val formatError = stringResource(R.string.matlog_invalid_date_format)
     val validateFormat = { input: String -> formatError.takeUnless { LogDisplayOptions.isValidFormat(input) } }
 
-    PreferenceGroup(title = stringResource(R.string.pref_cat_appearance)) {
+    PreferenceGroup(title = stringResource(R.string.matlog_pref_cat_appearance)) {
         item {
             ListPreference(
-                title = stringResource(R.string.pref_text_size_title),
+                title = stringResource(R.string.matlog_pref_text_size_title),
                 icon = R.drawable.ic_format_size,
-                options = options(R.array.text_sizes, R.array.text_size_values),
+                options = options(R.array.matlog_text_sizes, R.array.matlog_text_size_values),
                 value = textSize,
                 onValueChange = { prefs.edit { putString(textSizeKey, it) } },
             )
         }
         item {
             SwitchPreference(
-                title = stringResource(R.string.pref_expanded_by_default_title),
-                summary = stringResource(R.string.pref_expanded_by_default_summary),
+                title = stringResource(R.string.matlog_pref_expanded_by_default_title),
+                summary = stringResource(R.string.matlog_pref_expanded_by_default_summary),
                 icon = R.drawable.ic_unfold_more,
                 checked = expanded,
                 onCheckedChange = { prefs.edit { putBoolean(expandedKey, it) } },
@@ -130,19 +130,19 @@ private fun AppearanceSettings(prefs: SharedPreferences) {
 
 @Composable
 private fun ConfigurationSettings(prefs: SharedPreferences) {
-    val bufferKey = stringResource(R.string.pref_buffer)
-    val bufferOptions = options(R.array.pref_buffer_choices, R.array.pref_buffer_choice_values)
-    val buffers by prefs.stringSetState(bufferKey, stringArrayResource(R.array.pref_buffer_choice_values_default).toSet())
-    val simultaneous = stringResource(R.string.simultaneous)
-    val levelKey = stringResource(R.string.pref_default_log_level)
-    val level by prefs.stringState(levelKey, stringResource(R.string.log_level_value_verbose))
+    val bufferKey = stringResource(R.string.matlog_pref_buffer)
+    val bufferOptions = options(R.array.matlog_pref_buffer_choices, R.array.matlog_pref_buffer_choice_values)
+    val buffers by prefs.stringSetState(bufferKey, stringArrayResource(R.array.matlog_pref_buffer_choice_values_default).toSet())
+    val simultaneous = stringResource(R.string.matlog_simultaneous)
+    val levelKey = stringResource(R.string.matlog_pref_default_log_level)
+    val level by prefs.stringState(levelKey, stringResource(R.string.matlog_log_level_value_verbose))
     val filterKey = stringResource(R.string.matlog_pref_filter_on_search)
     val filterOnSearch by prefs.booleanState(filterKey, true)
 
-    PreferenceGroup(title = stringResource(R.string.pref_cat_configuration)) {
+    PreferenceGroup(title = stringResource(R.string.matlog_pref_cat_configuration)) {
         item {
             MultiSelectListPreference(
-                title = stringResource(R.string.pref_buffer_title),
+                title = stringResource(R.string.matlog_pref_buffer_title),
                 summary = labelsFor(bufferOptions, buffers) + if (buffers.size > 1) simultaneous else "",
                 icon = R.drawable.ic_layers,
                 options = bufferOptions,
@@ -153,9 +153,9 @@ private fun ConfigurationSettings(prefs: SharedPreferences) {
         }
         item {
             ListPreference(
-                title = stringResource(R.string.pref_default_log_level_title),
+                title = stringResource(R.string.matlog_pref_default_log_level_title),
                 icon = R.drawable.ic_tune,
-                options = options(R.array.log_levels, R.array.log_levels_values),
+                options = options(R.array.matlog_log_levels, R.array.matlog_log_levels_values),
                 value = level,
                 onValueChange = { prefs.edit { putString(levelKey, it) } },
             )
@@ -229,21 +229,21 @@ private fun CrashSettings(prefs: SharedPreferences) {
 @Composable
 private fun AdvancedSettings(prefs: SharedPreferences) {
     val context = LocalContext.current
-    val periodKey = stringResource(R.string.pref_log_line_period)
-    val periodDefault = stringResource(R.string.pref_log_line_period_default)
+    val periodKey = stringResource(R.string.matlog_pref_log_line_period)
+    val periodDefault = stringResource(R.string.matlog_pref_log_line_period_default)
     val period by prefs.intState(periodKey, periodDefault)
-    val periodError = stringResource(R.string.pref_log_line_period_error)
-    val limitKey = stringResource(R.string.pref_display_limit)
-    val limitDefault = stringResource(R.string.pref_display_limit_default)
+    val periodError = stringResource(R.string.matlog_pref_log_line_period_error)
+    val limitKey = stringResource(R.string.matlog_pref_display_limit)
+    val limitDefault = stringResource(R.string.matlog_pref_display_limit_default)
     val limit by prefs.intState(limitKey, limitDefault)
-    val limitError = stringResource(R.string.toast_invalid_display_limit, MIN_DISPLAY_LIMIT, MAX_DISPLAY_LIMIT)
+    val limitError = stringResource(R.string.matlog_toast_invalid_display_limit, MIN_DISPLAY_LIMIT, MAX_DISPLAY_LIMIT)
     val scrubber by prefs.booleanState(PREF_SCRUBBER, false)
 
-    PreferenceGroup(title = stringResource(R.string.pref_cat_advanced)) {
+    PreferenceGroup(title = stringResource(R.string.matlog_pref_cat_advanced)) {
         item {
             TextInputPreference(
-                title = stringResource(R.string.pref_log_line_period_title),
-                summary = stringResource(R.string.pref_log_line_period_summary, period, periodDefault),
+                title = stringResource(R.string.matlog_pref_log_line_period_title),
+                summary = stringResource(R.string.matlog_pref_log_line_period_summary, period, periodDefault),
                 icon = R.drawable.ic_timer,
                 value = period.toString(),
                 keyboardType = KeyboardType.Number,
@@ -253,8 +253,8 @@ private fun AdvancedSettings(prefs: SharedPreferences) {
         }
         item {
             TextInputPreference(
-                title = stringResource(R.string.pref_display_limit_title),
-                summary = stringResource(R.string.pref_display_limit_summary, limit, limitDefault),
+                title = stringResource(R.string.matlog_pref_display_limit_title),
+                summary = stringResource(R.string.matlog_pref_display_limit_summary, limit, limitDefault),
                 icon = R.drawable.ic_numbers,
                 value = limit.toString(),
                 keyboardType = KeyboardType.Number,
@@ -264,8 +264,8 @@ private fun AdvancedSettings(prefs: SharedPreferences) {
         }
         item {
             SwitchPreference(
-                title = stringResource(R.string.scrubber),
-                summary = stringResource(R.string.scrubber_summary),
+                title = stringResource(R.string.matlog_scrubber),
+                summary = stringResource(R.string.matlog_scrubber_summary),
                 icon = R.drawable.ic_privacy_tip,
                 checked = scrubber,
                 onCheckedChange = { prefs.edit { putBoolean(PREF_SCRUBBER, it) } },

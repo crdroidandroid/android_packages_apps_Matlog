@@ -113,7 +113,7 @@ class LogDisplayOptions private constructor(
             val prefs = PreferenceManager.getDefaultSharedPreferences(context)
             val key = context.getString(R.string.matlog_pref_log_columns)
             if (prefs.contains(key)) return
-            val showDetails = prefs.getBoolean(context.getString(R.string.pref_show_timestamp), true)
+            val showDetails = prefs.getBoolean(context.getString(R.string.matlog_pref_show_timestamp), true)
             prefs.edit()
                 .putStringSet(key, if (showDetails) DEFAULT_COLUMNS else setOf(COLUMN_TAG))
                 .apply()

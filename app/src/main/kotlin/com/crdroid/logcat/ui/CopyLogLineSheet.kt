@@ -86,7 +86,7 @@ private fun CopySheet(fields: List<Pair<Int, String>>, onDismiss: () -> Unit, on
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
-                text = stringResource(R.string.copy_to_clipboard),
+                text = stringResource(R.string.matlog_copy_to_clipboard),
                 style = MaterialTheme.typography.titleMediumEmphasized,
                 modifier = Modifier.padding(start = 8.dp, bottom = 12.dp),
             )

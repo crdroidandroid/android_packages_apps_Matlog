@@ -293,7 +293,7 @@ private fun SavedLogsScreen(
             when {
                 list == null -> MatlogLoadingIndicator(modifier = Modifier.align(Alignment.Center))
                 list.isEmpty() -> Text(
-                    stringResource(R.string.no_saved_logs),
+                    stringResource(R.string.matlog_no_saved_logs),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.Center).padding(24.dp),
@@ -504,7 +504,7 @@ private fun RenameDialog(
     var value by remember { mutableStateOf(name) }
     val trimmed = value.trim()
     val error = when {
-        DialogHelper.isInvalidFilename(trimmed) -> R.string.enter_good_filename
+        DialogHelper.isInvalidFilename(trimmed) -> R.string.matlog_enter_good_filename
         trimmed in existing -> R.string.matlog_saved_logs_name_exists
         else -> null
     }

@@ -113,11 +113,11 @@ class LogcatRecordingService : Service() {
         )
         val builder = NotificationCompat.Builder(applicationContext, MatlogApp.NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_record)
-            .setTicker(getText(R.string.notification_ticker))
+            .setTicker(getText(R.string.matlog_notification_ticker))
             .setWhen(System.currentTimeMillis())
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setContentTitle(getString(if (paused) R.string.matlog_recording_paused else R.string.notification_title))
+            .setContentTitle(getString(if (paused) R.string.matlog_recording_paused else R.string.matlog_notification_title))
             .setContentText(
                 getString(if (paused) R.string.matlog_recording_paused_summary else R.string.matlog_recording_summary)
             )
@@ -147,7 +147,7 @@ class LogcatRecordingService : Service() {
     private fun record(intent: Intent) {
         val filename = intent.getStringExtra(EXTRA_FILENAME) ?: return
         val searchCriteria = SearchCriteria(intent.getStringExtra(EXTRA_QUERY_FILTER))
-        val logLevelLimit = resources.getStringArray(R.array.log_levels_values)
+        val logLevelLimit = resources.getStringArray(R.array.matlog_log_levels_values)
             .indexOf(intent.getStringExtra(EXTRA_LEVEL)).coerceAtLeast(0)
         val repository = FilterRepository.get(this)
         var filtersVersion = repository.version
@@ -185,10 +185,10 @@ class LogcatRecordingService : Service() {
         } finally {
             kill()
             if (SaveLogHelper.saveLog(pending, filename)) {
-                toast(R.string.log_saved, Toast.LENGTH_SHORT)
+                toast(R.string.matlog_log_saved, Toast.LENGTH_SHORT)
                 showSavedFile(filename)
             } else {
-                toast(R.string.unable_to_save_log, Toast.LENGTH_LONG)
+                toast(R.string.matlog_unable_to_save_log, Toast.LENGTH_LONG)
             }
         }
     }
@@ -208,7 +208,7 @@ class LogcatRecordingService : Service() {
             }
             reader = logcat
         }
-        toast(R.string.log_recording_started, Toast.LENGTH_SHORT)
+        toast(R.string.matlog_log_recording_started, Toast.LENGTH_SHORT)
         return logcat
     }
 
@@ -242,6 +242,6 @@ class LogcatRecordingService : Service() {
         private const val ACTION_STOP_RECORDING = "com.pluscubed.catlog.action.STOP_RECORDING"
         private const val ACTION_PAUSE_RECORDING = "com.crdroid.logcat.action.PAUSE_RECORDING"
         private const val ACTION_RESUME_RECORDING = "com.crdroid.logcat.action.RESUME_RECORDING"
-        private val NOTIFICATION_ID = R.string.notification_title
+        private val NOTIFICATION_ID = R.string.matlog_notification_title
     }
 }

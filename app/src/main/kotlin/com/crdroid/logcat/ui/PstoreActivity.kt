@@ -210,7 +210,7 @@ private fun PstoreItem(file: PstoreFile, onOpen: () -> Unit, onExport: () -> Uni
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.open)) },
+                        text = { Text(stringResource(R.string.matlog_open)) },
                         onClick = {
                             menuOpen = false
                             onOpen()

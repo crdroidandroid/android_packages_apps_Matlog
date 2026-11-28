@@ -24,7 +24,7 @@ class SettingsActivity : ComponentActivity() {
 
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
-            getString(R.string.pref_buffer) -> {
+            getString(R.string.matlog_pref_buffer) -> {
                 bufferChanged = true
                 publishResult()
             }

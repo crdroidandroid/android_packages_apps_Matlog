@@ -274,7 +274,7 @@ fun FilenameDialog(
         title = title,
         confirmButton = { DialogButton(android.R.string.ok, submit) },
     ) {
-        DialogMessage(stringResource(R.string.enter_filename))
+        DialogMessage(stringResource(R.string.matlog_enter_filename))
         OutlinedTextField(
             value = text,
             onValueChange = {
@@ -284,7 +284,7 @@ fun FilenameDialog(
             singleLine = true,
             isError = invalid,
             supportingText = if (invalid) {
-                @Composable { Text(stringResource(R.string.enter_good_filename)) }
+                @Composable { Text(stringResource(R.string.matlog_enter_good_filename)) }
             } else null,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { submit() }),

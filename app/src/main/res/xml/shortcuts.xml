@@ -7,8 +7,8 @@
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_record"
         android:shortcutId="record"
-        android:shortcutLongLabel="@string/start_recording_log"
-        android:shortcutShortLabel="@string/start_recording_log">
+        android:shortcutLongLabel="@string/matlog_start_recording_log"
+        android:shortcutShortLabel="@string/matlog_start_recording_log">
         <intent
             android:action="android.intent.action.MAIN"
             android:targetClass="com.crdroid.logcat.ui.LogcatActivity"

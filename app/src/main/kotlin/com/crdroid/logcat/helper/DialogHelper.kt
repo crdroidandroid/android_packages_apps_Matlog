@@ -39,10 +39,10 @@ object DialogHelper {
 
     // log level names with the default one marked
     fun logLevelLabels(context: Context): Array<String> {
-        val labels = context.resources.getStringArray(R.array.log_levels)
+        val labels = context.resources.getStringArray(R.array.matlog_log_levels)
         val default = PreferenceHelper.getDefaultLogLevelPreference(context).toString()
-        val index = context.resources.getStringArray(R.array.log_levels_values).indexOf(default)
-        if (index >= 0) labels[index] = "${labels[index]} ${context.getString(R.string.default_in_parens)}"
+        val index = context.resources.getStringArray(R.array.matlog_log_levels_values).indexOf(default)
+        if (index >= 0) labels[index] = "${labels[index]} ${context.getString(R.string.matlog_default_in_parens)}"
         return labels
     }
 }

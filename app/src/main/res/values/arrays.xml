@@ -1,67 +1,67 @@
 <resources>
 
-    <string-array name="pref_buffer_choices">
-        <item>@string/pref_buffer_choice_main</item>
+    <string-array name="matlog_pref_buffer_choices">
+        <item>@string/matlog_pref_buffer_choice_main</item>
         <item>@string/matlog_buffer_system</item>
         <item>@string/matlog_buffer_crash</item>
-        <item>@string/pref_buffer_choice_events</item>
-        <item>@string/pref_buffer_choice_radio</item>
+        <item>@string/matlog_pref_buffer_choice_events</item>
+        <item>@string/matlog_pref_buffer_choice_radio</item>
         <item>@string/matlog_buffer_security</item>
         <item>@string/matlog_buffer_kernel</item>
     </string-array>
 
-    <string-array name="pref_buffer_choice_values">
-        <item>@string/pref_buffer_choice_main_value</item>
+    <string-array name="matlog_pref_buffer_choice_values">
+        <item>@string/matlog_pref_buffer_choice_main_value</item>
         <item>@string/matlog_buffer_system_value</item>
         <item>@string/matlog_buffer_crash_value</item>
-        <item>@string/pref_buffer_choice_events_value</item>
-        <item>@string/pref_buffer_choice_radio_value</item>
+        <item>@string/matlog_pref_buffer_choice_events_value</item>
+        <item>@string/matlog_pref_buffer_choice_radio_value</item>
         <item>@string/matlog_buffer_security_value</item>
         <item>@string/matlog_buffer_kernel_value</item>
     </string-array>
 
-    <string-array name="pref_buffer_choice_values_default">
-        <item>@string/pref_buffer_choice_main_value</item>
+    <string-array name="matlog_pref_buffer_choice_values_default">
+        <item>@string/matlog_pref_buffer_choice_main_value</item>
         <item>@string/matlog_buffer_system_value</item>
         <item>@string/matlog_buffer_crash_value</item>
-        <item>@string/pref_buffer_choice_events_value</item>
-        <item>@string/pref_buffer_choice_radio_value</item>
+        <item>@string/matlog_pref_buffer_choice_events_value</item>
+        <item>@string/matlog_pref_buffer_choice_radio_value</item>
         <item>@string/matlog_buffer_security_value</item>
         <item>@string/matlog_buffer_kernel_value</item>
     </string-array>
 
-    <string-array name="log_levels">
-        <item>@string/log_level_verbose</item>
-        <item>@string/log_level_debug</item>
-        <item>@string/log_level_info</item>
-        <item>@string/log_level_warn</item>
-        <item>@string/log_level_error</item>
-        <item>@string/log_level_wtf</item>
+    <string-array name="matlog_log_levels">
+        <item>@string/matlog_log_level_verbose</item>
+        <item>@string/matlog_log_level_debug</item>
+        <item>@string/matlog_log_level_info</item>
+        <item>@string/matlog_log_level_warn</item>
+        <item>@string/matlog_log_level_error</item>
+        <item>@string/matlog_log_level_wtf</item>
     </string-array>
 
-    <string-array name="log_levels_values">
-        <item>@string/log_level_value_verbose</item>
-        <item>@string/log_level_value_debug</item>
-        <item>@string/log_level_value_info</item>
-        <item>@string/log_level_value_warn</item>
-        <item>@string/log_level_value_error</item>
-        <item>@string/log_level_value_wtf</item>
+    <string-array name="matlog_log_levels_values">
+        <item>@string/matlog_log_level_value_verbose</item>
+        <item>@string/matlog_log_level_value_debug</item>
+        <item>@string/matlog_log_level_value_info</item>
+        <item>@string/matlog_log_level_value_warn</item>
+        <item>@string/matlog_log_level_value_error</item>
+        <item>@string/matlog_log_level_value_wtf</item>
     </string-array>
 
-    <string-array name="text_size_values">
-        <item>@string/text_size_xsmall_value</item>
-        <item>@string/text_size_small_value</item>
-        <item>@string/text_size_medium_value</item>
-        <item>@string/text_size_large_value</item>
-        <item>@string/text_size_xlarge_value</item>
+    <string-array name="matlog_text_size_values">
+        <item>@string/matlog_text_size_xsmall_value</item>
+        <item>@string/matlog_text_size_small_value</item>
+        <item>@string/matlog_text_size_medium_value</item>
+        <item>@string/matlog_text_size_large_value</item>
+        <item>@string/matlog_text_size_xlarge_value</item>
     </string-array>
 
-    <string-array name="text_sizes">
-        <item>@string/text_size_xsmall_name</item>
-        <item>@string/text_size_small_name</item>
-        <item>@string/text_size_medium_name</item>
-        <item>@string/text_size_large_name</item>
-        <item>@string/text_size_xlarge_name</item>
+    <string-array name="matlog_text_sizes">
+        <item>@string/matlog_text_size_xsmall_name</item>
+        <item>@string/matlog_text_size_small_name</item>
+        <item>@string/matlog_text_size_medium_name</item>
+        <item>@string/matlog_text_size_large_name</item>
+        <item>@string/matlog_text_size_xlarge_name</item>
     </string-array>
 
 

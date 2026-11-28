@@ -256,9 +256,9 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
         if (intent.action != Intents.ACTION_LAUNCH) return
         intent.getStringExtra(Intents.EXTRA_FILTER)?.takeIf { it.isNotEmpty() }?.let(::setSearchText)
         val level = intent.getStringExtra(Intents.EXTRA_LEVEL)?.takeIf { it.isNotEmpty() } ?: return
-        val limit = resources.getStringArray(R.array.log_levels_values).indexOf(level.uppercase(Locale.US))
+        val limit = resources.getStringArray(R.array.matlog_log_levels_values).indexOf(level.uppercase(Locale.US))
         if (limit == -1) {
-            Toast.makeText(this, getString(R.string.toast_invalid_level, level), Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.matlog_toast_invalid_level, level), Toast.LENGTH_LONG).show()
         } else {
             logListAdapter.logLevelLimit = limit
             logLevelChanged()
@@ -688,7 +688,7 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
             if (openLog != null) SaveLogHelper.getFile(openLog) else SaveLogHelper.saveTemporaryFile(this, "$basename.txt", null, lines),
             if (includeDeviceInfo) deviceInfoFile() else null,
         )
-        val subject = getString(R.string.subject_log_report)
+        val subject = getString(R.string.matlog_subject_log_report)
         return when (files.size) {
             0 -> SendLogDetails(subject, SendLogDetails.AttachmentType.None)
             1 -> SendLogDetails(subject, SendLogDetails.AttachmentType.Text, files[0])
@@ -739,10 +739,10 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
                 SaveLogHelper.saveLog(lines, filename)
             }
             if (saved) {
-                Toast.makeText(applicationContext, R.string.log_saved, Toast.LENGTH_SHORT).show()
+                Toast.makeText(applicationContext, R.string.matlog_log_saved, Toast.LENGTH_SHORT).show()
                 openLogFile(filename)
             } else {
-                Toast.makeText(applicationContext, R.string.unable_to_save_log, Toast.LENGTH_LONG).show()
+                Toast.makeText(applicationContext, R.string.matlog_unable_to_save_log, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -760,7 +760,7 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
                 savedLog.logLines.map { LogLine.newLogLine(it, expanded) } to savedLog.isTruncated
             }
             if (truncated) {
-                val text = resources.getQuantityString(R.plurals.toast_log_truncated, maxLines, maxLines)
+                val text = resources.getQuantityString(R.plurals.matlog_toast_log_truncated, maxLines, maxLines)
                 Toast.makeText(this@LogcatActivity, text, Toast.LENGTH_LONG).show()
             }
             hideProgressBar()
@@ -811,7 +811,7 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
         findText.hint = hint
         val showBack = openLog != null || kernelMode
         searchBar.setNavigationIcon(if (showBack) R.drawable.ic_arrow_back else R.drawable.ic_search)
-        searchBar.setNavigationContentDescription(if (showBack) R.string.matlog_back else R.string.search)
+        searchBar.setNavigationContentDescription(if (showBack) R.string.matlog_back else R.string.matlog_search)
         searchBar.setNavigationOnClickListener {
             if (showBack) onBackPressedDispatcher.onBackPressed() else openSearch(true)
         }
@@ -821,7 +821,7 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
 
     private fun resetFilter() {
         val defaultLevel = PreferenceHelper.getDefaultLogLevelPreference(this).toString()
-        logListAdapter.logLevelLimit = resources.getStringArray(R.array.log_levels_values).indexOf(defaultLevel).coerceAtLeast(0)
+        logListAdapter.logLevelLimit = resources.getStringArray(R.array.matlog_log_levels_values).indexOf(defaultLevel).coerceAtLeast(0)
         logLevelChanged()
     }
 
@@ -977,7 +977,7 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
                 send.clipData = ClipData.newUri(context.contentResolver, attachment.name, uri)
                 send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(send, context.getText(R.string.send_log_title)))
+            context.startActivity(Intent.createChooser(send, context.getText(R.string.matlog_send_log_title)))
         }
     }
 }
