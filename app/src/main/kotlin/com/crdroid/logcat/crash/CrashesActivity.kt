@@ -39,7 +39,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -74,6 +73,7 @@ import com.crdroid.logcat.helper.SaveLogHelper
 import com.crdroid.logcat.intents.Intents
 import com.crdroid.logcat.ui.LogcatActivity
 import com.crdroid.logcat.ui.compose.BackButton
+import com.crdroid.logcat.ui.compose.ChoiceDialog
 import com.crdroid.logcat.ui.compose.MatlogIcon
 import com.crdroid.logcat.ui.compose.MatlogIconButton
 import com.crdroid.logcat.ui.compose.MatlogTextButton
@@ -458,26 +458,14 @@ private fun CrashesHomeScreen(
     }
 
     if (showSort) {
-        AlertDialog(
-            onDismissRequest = { showSort = false },
-            title = { Text(stringResource(R.string.matlog_exceptions_sort)) },
-            text = {
-                Column {
-                    ExceptionSort.values().forEach { option ->
-                        ListItem(
-                            modifier = Modifier.clickable {
-                                sort = option
-                                showSort = false
-                            },
-                            leadingContent = { RadioButton(selected = sort == option, onClick = null) },
-                            headlineContent = { Text(stringResource(option.labelRes)) },
-                        )
-                    }
-                }
-            },
-            confirmButton = {
-                MatlogTextButton(onClick = { showSort = false }) { Text(stringResource(android.R.string.cancel)) }
-            },
+        val options = ExceptionSort.values().toList()
+        ChoiceDialog(
+            icon = R.drawable.ic_sort,
+            title = stringResource(R.string.matlog_exceptions_sort),
+            options = options.map { stringResource(it.labelRes) },
+            selected = options.indexOf(sort),
+            onDismiss = { showSort = false },
+            onSelect = { sort = options[it] },
         )
     }
 
