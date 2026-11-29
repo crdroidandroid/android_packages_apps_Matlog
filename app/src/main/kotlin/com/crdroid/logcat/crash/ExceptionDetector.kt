@@ -5,6 +5,7 @@
 
 package com.crdroid.logcat.crash
 
+import android.os.Process
 import com.crdroid.logcat.data.LogLine
 import java.security.MessageDigest
 
@@ -35,7 +36,8 @@ class ExceptionDetector(private val listener: (ExceptionEvent) -> Unit) {
 
     fun process(line: LogLine, now: Long) {
         val tag = line.tag?.trim().orEmpty()
-        if (line.logLevel == -1 || line.isKernel || tag in IGNORED_TAGS) return
+        // our own errors would loop back into the list that caused them
+        if (line.logLevel == -1 || line.isKernel || tag in IGNORED_TAGS || line.processId == MY_PID) return
         val key = "${line.processId}/$tag"
         val output = line.logOutput.orEmpty()
 
@@ -138,6 +140,7 @@ class ExceptionDetector(private val listener: (ExceptionEvent) -> Unit) {
         const val MAX_LINES = 200
         const val FINGERPRINT_FRAMES = 5
         const val IDLE_TIMEOUT_MS = 1500L
+        val MY_PID = Process.myPid()
 
         // fatal crashes and tombstones belong to the crash collectors
         val IGNORED_TAGS = setOf("AndroidRuntime", "DEBUG")

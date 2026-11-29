@@ -10,6 +10,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateUtils
+import android.util.LruCache
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -1067,17 +1068,20 @@ private fun AppIcon(icon: ImageBitmap?, fallback: Int = R.drawable.ic_bug_report
 
 private class AppInfo(val label: String, val icon: ImageBitmap?)
 
+private val appInfoCache = LruCache<String, AppInfo>(128)
+
 @Composable
 private fun rememberAppInfo(packageName: String): AppInfo {
     val context = LocalContext.current
-    val info by produceState(AppInfo(packageName, null), packageName) {
+    val info by produceState(appInfoCache.get(packageName) ?: AppInfo(packageName, null), packageName) {
+        if (appInfoCache.get(packageName) != null) return@produceState
         value = withContext(Dispatchers.IO) {
             val icon = runCatching {
                 context.packageManager.getApplicationIcon(packageName)
                     .toBitmap(ICON_SIZE_PX, ICON_SIZE_PX)
                     .asImageBitmap()
             }.getOrNull()
-            AppInfo(CrashNotifier.appLabel(context, packageName), icon)
+            AppInfo(CrashNotifier.appLabel(context, packageName), icon).also { appInfoCache.put(packageName, it) }
         }
     }
     return info

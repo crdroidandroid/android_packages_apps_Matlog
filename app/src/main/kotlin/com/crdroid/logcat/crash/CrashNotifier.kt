@@ -10,6 +10,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.pm.PackageManager
+import android.util.LruCache
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.crdroid.logcat.R
@@ -80,12 +81,15 @@ object CrashNotifier {
         NotificationManagerCompat.from(context).cancel(crash.packageName, crash.id.toInt())
     }
 
-    fun appLabel(context: Context, packageName: String): String = try {
+    // loading a label builds the app's resources, so each package is only loaded once
+    private val labels = LruCache<String, String>(256)
+
+    fun appLabel(context: Context, packageName: String): String = labels.get(packageName) ?: try {
         val pm = context.packageManager
         pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
     } catch (e: PackageManager.NameNotFoundException) {
         packageName
-    }
+    }.also { labels.put(packageName, it) }
 
     private fun createChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
