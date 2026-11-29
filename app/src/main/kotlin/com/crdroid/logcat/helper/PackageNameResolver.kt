@@ -24,6 +24,7 @@ object PackageNameResolver {
 
     private const val PER_USER_RANGE = 100000
     private const val FIRST_APPLICATION_UID = 10000
+    private const val SYSTEM_PACKAGE = "android"
 
     private val cache = LruCache<String, String>(512)
 
@@ -39,7 +40,12 @@ object PackageNameResolver {
         cache.get(uid)?.let { return it.ifEmpty { null } }
         val pm = packageManager ?: return null
         val name = toNumericUid(uid)?.let { numericUid ->
-            runCatching { pm.getPackagesForUid(numericUid)?.firstOrNull() }.getOrNull()
+            // the system uid is shared, and its first package is not always android
+            runCatching {
+                pm.getPackagesForUid(numericUid)?.let { packages ->
+                    if (SYSTEM_PACKAGE in packages) SYSTEM_PACKAGE else packages.firstOrNull()
+                }
+            }.getOrNull()
         }.orEmpty()
         cache.put(uid, name)
         return name.ifEmpty { null }
