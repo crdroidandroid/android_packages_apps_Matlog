@@ -43,6 +43,7 @@ android_app {
         "androidx.lifecycle_lifecycle-runtime-ktx",
         "androidx.recyclerview_recyclerview",
         "androidx.preference_preference",
+        "com.crdroid.apps.resources",
         "com.google.android.material_material",
         "kotlinx_coroutines_android",
     ],
