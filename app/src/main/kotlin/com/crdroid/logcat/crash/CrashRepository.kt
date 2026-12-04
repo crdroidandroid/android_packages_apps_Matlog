@@ -48,6 +48,15 @@ class CrashRepository private constructor(context: Context) :
         if (oldVersion < 3) createDenialsTable(db)
     }
 
+    // an older build cannot read a newer schema, so start over instead of crashing
+    override fun onDowngrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        db.rawQuery("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' " +
+            "AND name != 'android_metadata'", null).use { cursor ->
+            buildList { while (cursor.moveToNext()) add(cursor.getString(0)) }
+        }.forEach { db.execSQL("DROP TABLE IF EXISTS \"$it\"") }
+        onCreate(db)
+    }
+
     private fun createDenialsTable(db: SQLiteDatabase) {
         db.execSQL(
             """
