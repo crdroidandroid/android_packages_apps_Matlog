@@ -53,7 +53,7 @@ object CrashNotifier {
                 )
             )
             .addAction(
-                0, context.getString(R.string.matlog_crash_copy),
+                0, context.getString(R.string.generic_copy),
                 PendingIntent.getBroadcast(
                     context, requestCode,
                     CrashActionReceiver.copyIntent(context, crash.id),
@@ -61,7 +61,7 @@ object CrashNotifier {
                 )
             )
             .addAction(
-                0, context.getString(R.string.matlog_crash_share),
+                0, context.getString(R.string.generic_share),
                 PendingIntent.getActivity(
                     context, requestCode,
                     CrashesActivity.shareIntent(context, crash.id),

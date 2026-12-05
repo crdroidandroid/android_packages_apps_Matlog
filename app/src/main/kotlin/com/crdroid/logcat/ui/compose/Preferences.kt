@@ -121,7 +121,7 @@ fun SettingsScaffold(
                     ) {
                         MatlogIcon(
                             R.drawable.ic_arrow_back,
-                            contentDescription = stringResource(R.string.matlog_back),
+                            contentDescription = stringResource(R.string.generic_back),
                         )
                     }
                 },

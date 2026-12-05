@@ -48,7 +48,7 @@ object WidgetHelper {
             )
             setContentDescription(
                 R.id.record_badge_image_view,
-                context.getString(if (running) R.string.matlog_stop else R.string.matlog_record_log),
+                context.getString(if (running) R.string.generic_stop else R.string.matlog_record_log),
             )
             if (layout == R.layout.widget_recording_wide) {
                 setTextViewText(

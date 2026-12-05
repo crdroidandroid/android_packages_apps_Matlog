@@ -404,7 +404,7 @@ private fun CrashesHomeScreen(
                         MatlogIconButton(onClick = { showSort = true }) {
                             MatlogIcon(
                                 R.drawable.ic_sort,
-                                contentDescription = stringResource(R.string.matlog_exceptions_sort)
+                                contentDescription = stringResource(R.string.generic_sort)
                             )
                         }
                     }
@@ -462,7 +462,7 @@ private fun CrashesHomeScreen(
         val options = ExceptionSort.values().toList()
         ChoiceDialog(
             icon = R.drawable.ic_sort,
-            title = stringResource(R.string.matlog_exceptions_sort),
+            title = stringResource(R.string.generic_sort),
             options = options.map { stringResource(it.labelRes) },
             selected = options.indexOf(sort),
             onDismiss = { showSort = false },
@@ -727,25 +727,25 @@ private fun CrashDetailsScreen(
                         MatlogIconButton(onClick = { CrashActionReceiver.copyToClipboard(context, current) }) {
                             MatlogIcon(
                                 R.drawable.ic_copy,
-                                contentDescription = stringResource(R.string.matlog_crash_copy)
+                                contentDescription = stringResource(R.string.generic_copy)
                             )
                         }
                         MatlogIconButton(onClick = { onShare(current) }) {
                             MatlogIcon(
                                 R.drawable.ic_share_white_24dp,
-                                contentDescription = stringResource(R.string.matlog_crash_share)
+                                contentDescription = stringResource(R.string.generic_share)
                             )
                         }
                         MatlogIconButton(onClick = { onExport(current) }) {
                             MatlogIcon(
                                 R.drawable.ic_download,
-                                contentDescription = stringResource(R.string.matlog_export)
+                                contentDescription = stringResource(R.string.generic_export)
                             )
                         }
                         MatlogIconButton(onClick = { onDelete(current) }) {
                             MatlogIcon(
                                 R.drawable.ic_delete,
-                                contentDescription = stringResource(R.string.matlog_crash_delete)
+                                contentDescription = stringResource(R.string.generic_delete)
                             )
                         }
                     }
@@ -812,20 +812,20 @@ private fun ExceptionDetailsScreen(
                         MatlogIconButton(onClick = { LogTextActions.copy(context, current.log) }) {
                             MatlogIcon(
                                 R.drawable.ic_copy,
-                                contentDescription = stringResource(R.string.matlog_crash_copy)
+                                contentDescription = stringResource(R.string.generic_copy)
                             )
                         }
                         MatlogIconButton(onClick = { onShare(current) }) {
                             MatlogIcon(
                                 R.drawable.ic_share_white_24dp,
-                                contentDescription = stringResource(R.string.matlog_crash_share)
+                                contentDescription = stringResource(R.string.generic_share)
                             )
                         }
                         Box {
                             MatlogIconButton(onClick = { menuOpen = true }) {
                                 MatlogIcon(
                                     R.drawable.ic_more_vert,
-                                    contentDescription = stringResource(R.string.matlog_more_options)
+                                    contentDescription = stringResource(R.string.generic_more_options)
                                 )
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -848,11 +848,11 @@ private fun ExceptionDetailsScreen(
                                         onExcludeTag(current)
                                     }
                                 }
-                                MenuItem(R.string.matlog_export) {
+                                MenuItem(R.string.generic_export) {
                                     menuOpen = false
                                     onExport(current)
                                 }
-                                MenuItem(R.string.matlog_crash_delete) {
+                                MenuItem(R.string.generic_delete) {
                                     menuOpen = false
                                     onDelete(current)
                                 }
@@ -933,14 +933,14 @@ private fun DenialDetailsScreen(
                         MatlogIconButton(onClick = { onShare(current) }) {
                             MatlogIcon(
                                 R.drawable.ic_share_white_24dp,
-                                contentDescription = stringResource(R.string.matlog_crash_share)
+                                contentDescription = stringResource(R.string.generic_share)
                             )
                         }
                         Box {
                             MatlogIconButton(onClick = { menuOpen = true }) {
                                 MatlogIcon(
                                     R.drawable.ic_more_vert,
-                                    contentDescription = stringResource(R.string.matlog_more_options)
+                                    contentDescription = stringResource(R.string.generic_more_options)
                                 )
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -957,11 +957,11 @@ private fun DenialDetailsScreen(
                                         repository.setDenialMuted(current.id, !current.muted)
                                     }
                                 }
-                                MenuItem(R.string.matlog_export) {
+                                MenuItem(R.string.generic_export) {
                                     menuOpen = false
                                     onExport(current)
                                 }
-                                MenuItem(R.string.matlog_crash_delete) {
+                                MenuItem(R.string.generic_delete) {
                                     menuOpen = false
                                     onDelete(current)
                                 }

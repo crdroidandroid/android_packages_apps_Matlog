@@ -103,7 +103,7 @@ object LogcatDialogs {
             MatlogDialog(
                 onDismiss = dismiss,
                 icon = if (zip) R.drawable.ic_save_zip else R.drawable.ic_share_white_24dp,
-                title = stringResource(if (zip) R.string.matlog_save_log_zip else R.string.matlog_share_log),
+                title = stringResource(if (zip) R.string.matlog_save_log_zip else R.string.generic_share),
                 confirmButton = {
                     DialogButton(android.R.string.ok, {
                         dismiss()
@@ -215,7 +215,7 @@ private fun SavedSearchRow(text: String, onClick: () -> Unit, onDelete: () -> Un
             modifier = Modifier.weight(1f),
         )
         MatlogIconButton(onClick = onDelete) {
-            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.matlog_delete))
+            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.generic_delete))
         }
     }
 }

@@ -4,9 +4,9 @@
 
     <item
         android:id="@+id/menu_send_log_zip"
-        android:alphabeticShortcut="@string/matlog_share_log"
+        android:alphabeticShortcut="@string/generic_share"
         android:icon="@drawable/ic_share_white_24dp"
-        android:title="@string/matlog_share_log"
+        android:title="@string/generic_share"
         app:showAsAction="always"/>
 
     <item
@@ -19,9 +19,9 @@
 
     <item
         android:id="@+id/menu_settings"
-        android:alphabeticShortcut="@string/matlog_settings"
+        android:alphabeticShortcut="@string/generic_settings"
         android:icon="@drawable/ic_settings"
-        android:title="@string/matlog_settings"
+        android:title="@string/generic_settings"
         app:showAsAction="always"/>
 
 </menu>

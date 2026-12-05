@@ -261,7 +261,7 @@ private fun SavedLogsScreen(
                 navigationIcon = {
                     if (selecting) {
                         MatlogIconButton(onClick = { selected = emptySet() }) {
-                            MatlogIcon(R.drawable.ic_close, contentDescription = stringResource(R.string.matlog_back))
+                            MatlogIcon(R.drawable.ic_close, contentDescription = stringResource(R.string.generic_back))
                         }
                     } else {
                         BackButton(onBack)
@@ -273,16 +273,16 @@ private fun SavedLogsScreen(
                             val all = list.orEmpty().map { it.name }.toSet()
                             selected = if (selection == all) emptySet() else all
                         }) {
-                            MatlogIcon(R.drawable.ic_select_all, contentDescription = stringResource(R.string.matlog_select_all))
+                            MatlogIcon(R.drawable.ic_select_all, contentDescription = stringResource(R.string.generic_select_all))
                         }
                         MatlogIconButton(onClick = {
                             deleting = list.orEmpty().filter { it.name in selection }.map { it.file }
                         }) {
-                            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.matlog_saved_logs_delete))
+                            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.generic_delete))
                         }
                     } else if (!list.isNullOrEmpty()) {
                         MatlogIconButton(onClick = { showSort = true }) {
-                            MatlogIcon(R.drawable.ic_sort, contentDescription = stringResource(R.string.matlog_saved_logs_sort))
+                            MatlogIcon(R.drawable.ic_sort, contentDescription = stringResource(R.string.generic_sort))
                         }
                     }
                 },
@@ -357,7 +357,7 @@ private fun SavedLogsScreen(
     deleting?.let { files ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text(stringResource(R.string.matlog_saved_logs_delete)) },
+            title = { Text(stringResource(R.string.generic_delete)) },
             text = {
                 Text(
                     if (files.size == 1) {
@@ -372,7 +372,7 @@ private fun SavedLogsScreen(
                     deleting = null
                     selected = emptySet()
                     onDelete(files)
-                }) { Text(stringResource(R.string.matlog_saved_logs_delete)) }
+                }) { Text(stringResource(R.string.generic_delete)) }
             },
             dismissButton = {
                 MatlogTextButton(onClick = { deleting = null }) { Text(stringResource(android.R.string.cancel)) }
@@ -425,15 +425,15 @@ private fun SavedLogItem(
             {
                 Box {
                     MatlogIconButton(onClick = { menuExpanded = true }) {
-                        MatlogIcon(R.drawable.ic_more_vert, contentDescription = stringResource(R.string.matlog_more_options))
+                        MatlogIcon(R.drawable.ic_more_vert, contentDescription = stringResource(R.string.generic_more_options))
                     }
                     DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                         listOf(
-                            R.string.matlog_saved_logs_open to onOpen,
-                            R.string.matlog_saved_logs_rename to onRename,
-                            R.string.matlog_share to onShare,
-                            R.string.matlog_export to onExport,
-                            R.string.matlog_saved_logs_delete to onDelete,
+                            R.string.generic_open to onOpen,
+                            R.string.generic_rename to onRename,
+                            R.string.generic_share to onShare,
+                            R.string.generic_export to onExport,
+                            R.string.generic_delete to onDelete,
                         ).forEach { (labelRes, action) ->
                             DropdownMenuItem(
                                 text = { Text(stringResource(labelRes)) },
@@ -460,7 +460,7 @@ private fun SortDialog(
     var ascending by remember { mutableStateOf(initial.second) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.matlog_saved_logs_sort)) },
+        title = { Text(stringResource(R.string.generic_sort)) },
         text = {
             Column {
                 SortBy.values().forEach { entry ->
@@ -510,7 +510,7 @@ private fun RenameDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.matlog_saved_logs_rename)) },
+        title = { Text(stringResource(R.string.generic_rename)) },
         text = {
             OutlinedTextField(
                 value = value,
@@ -527,7 +527,7 @@ private fun RenameDialog(
         },
         confirmButton = {
             MatlogTextButton(onClick = { onRename(trimmed) }, enabled = error == null) {
-                Text(stringResource(R.string.matlog_saved_logs_rename))
+                Text(stringResource(R.string.generic_rename))
             }
         },
         dismissButton = {

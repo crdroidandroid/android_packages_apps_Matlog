@@ -73,7 +73,7 @@ object LogcatOverflowMenu {
                 MenuEntry(R.id.menu_crashes, R.string.matlog_crashes, R.drawable.ic_bug_report),
                 if (pstoreAvailable) MenuEntry(R.id.menu_pstore, R.string.matlog_pstore, R.drawable.ic_memory) else null,
             ),
-            listOf(MenuEntry(R.id.menu_export_log, R.string.matlog_export, R.drawable.ic_upload)),
+            listOf(MenuEntry(R.id.menu_export_log, R.string.generic_export, R.drawable.ic_upload)),
         ))
     }
 
@@ -86,7 +86,7 @@ object LogcatOverflowMenu {
     fun showSelection(toolbar: Toolbar, anchorItemId: Int, onItemSelected: (Int) -> Unit) {
         show(toolbar, anchorItemId, onItemSelected, listOf(
             listOf(
-                MenuEntry(R.id.menu_selection_export, R.string.matlog_export, R.drawable.ic_upload),
+                MenuEntry(R.id.menu_selection_export, R.string.generic_export, R.drawable.ic_upload),
                 MenuEntry(R.id.menu_selection_extended_copy, R.string.matlog_extended_copy, R.drawable.ic_edit_note),
             ),
         ))
@@ -108,7 +108,7 @@ object LogcatOverflowMenu {
             ) else null,
             listOf(
                 MenuEntry(LogLineViewHolder.CONTEXT_MENU_EXPAND_ALL, R.string.matlog_expand_or_collapse_all, R.drawable.ic_unfold_more),
-                MenuEntry(LogLineViewHolder.CONTEXT_MENU_CLEAR, R.string.matlog_clear, R.drawable.ic_clear_all),
+                MenuEntry(LogLineViewHolder.CONTEXT_MENU_CLEAR, R.string.generic_clear, R.drawable.ic_clear_all),
             ),
         ))
     }

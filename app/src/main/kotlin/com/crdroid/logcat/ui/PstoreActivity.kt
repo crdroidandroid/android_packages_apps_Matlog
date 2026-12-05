@@ -151,7 +151,7 @@ private fun PstoreScreen(
                 navigationIcon = { BackButton(onBack) },
                 actions = {
                     MatlogIconButton(onClick = onRefresh) {
-                        MatlogIcon(R.drawable.ic_refresh, contentDescription = stringResource(R.string.matlog_pstore_refresh))
+                        MatlogIcon(R.drawable.ic_refresh, contentDescription = stringResource(R.string.generic_refresh))
                     }
                 },
             )
@@ -206,18 +206,18 @@ private fun PstoreItem(file: PstoreFile, onOpen: () -> Unit, onExport: () -> Uni
         trailingContent = {
             Box {
                 MatlogIconButton(onClick = { menuOpen = true }) {
-                    MatlogIcon(R.drawable.ic_more_vert, contentDescription = stringResource(R.string.matlog_more_options))
+                    MatlogIcon(R.drawable.ic_more_vert, contentDescription = stringResource(R.string.generic_more_options))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.matlog_open)) },
+                        text = { Text(stringResource(R.string.generic_open)) },
                         onClick = {
                             menuOpen = false
                             onOpen()
                         },
                     )
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.matlog_export)) },
+                        text = { Text(stringResource(R.string.generic_export)) },
                         onClick = {
                             menuOpen = false
                             onExport()

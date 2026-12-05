@@ -114,7 +114,7 @@ fun MatlogTextButton(
 @Composable
 fun BackButton(onBack: () -> Unit) {
     MatlogIconButton(onClick = onBack) {
-        MatlogIcon(R.drawable.ic_arrow_back, contentDescription = stringResource(R.string.matlog_back))
+        MatlogIcon(R.drawable.ic_arrow_back, contentDescription = stringResource(R.string.generic_back))
     }
 }
 

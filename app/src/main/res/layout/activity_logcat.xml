@@ -26,7 +26,7 @@
                 style="@style/MatlogPillBar"
                 android:visibility="gone"
                 app:menu="@menu/menu_search"
-                app:navigationContentDescription="@string/matlog_back"
+                app:navigationContentDescription="@string/generic_back"
                 app:navigationIcon="@drawable/ic_arrow_back">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView

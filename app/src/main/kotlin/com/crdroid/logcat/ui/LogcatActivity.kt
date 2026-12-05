@@ -811,7 +811,7 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
         findText.hint = hint
         val showBack = openLog != null || kernelMode
         searchBar.setNavigationIcon(if (showBack) R.drawable.ic_arrow_back else R.drawable.ic_search)
-        searchBar.setNavigationContentDescription(if (showBack) R.string.matlog_back else R.string.matlog_search)
+        searchBar.setNavigationContentDescription(if (showBack) R.string.generic_back else R.string.generic_search)
         searchBar.setNavigationOnClickListener {
             if (showBack) onBackPressedDispatcher.onBackPressed() else openSearch(true)
         }

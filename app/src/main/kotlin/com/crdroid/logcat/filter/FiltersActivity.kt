@@ -274,7 +274,7 @@ private fun FilterListScreen(
                     MatlogIconButton(onClick = { menuExpanded = true }) {
                         MatlogIcon(
                             R.drawable.ic_more_vert,
-                            contentDescription = stringResource(R.string.matlog_more_options)
+                            contentDescription = stringResource(R.string.generic_more_options)
                         )
                     }
                     DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
@@ -286,7 +286,7 @@ private fun FilterListScreen(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.matlog_filters_import)) },
+                            text = { Text(stringResource(R.string.generic_import)) },
                             onClick = {
                                 menuExpanded = false
                                 importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
@@ -294,7 +294,7 @@ private fun FilterListScreen(
                         )
                         if (!filters.isNullOrEmpty()) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.matlog_filters_export)) },
+                                text = { Text(stringResource(R.string.generic_export)) },
                                 onClick = {
                                     menuExpanded = false
                                     exportLauncher.launch(FiltersActivity.exportFilename())
@@ -546,7 +546,7 @@ private fun FilterEditorScreen(
                 actions = {
                     existing?.let { filter ->
                         MatlogIconButton(onClick = { onDelete(filter) }) {
-                            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.matlog_filter_delete))
+                            MatlogIcon(R.drawable.ic_delete, contentDescription = stringResource(R.string.generic_delete))
                         }
                     }
                     MatlogIconButton(onClick = {
@@ -558,7 +558,7 @@ private fun FilterEditorScreen(
                             Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
                         }
                     }) {
-                        MatlogIcon(R.drawable.ic_check, contentDescription = stringResource(R.string.matlog_filter_save))
+                        MatlogIcon(R.drawable.ic_check, contentDescription = stringResource(R.string.generic_save))
                     }
                 },
             )
@@ -674,7 +674,7 @@ private fun TimeRangeRow(labelRes: Int, value: Long?, onPick: () -> Unit, onClea
         trailingContent = if (value != null) {
             {
                 MatlogIconButton(onClick = onClear) {
-                    MatlogIcon(R.drawable.ic_close, contentDescription = stringResource(R.string.matlog_filter_clear))
+                    MatlogIcon(R.drawable.ic_close, contentDescription = stringResource(R.string.generic_clear))
                 }
             }
         } else {

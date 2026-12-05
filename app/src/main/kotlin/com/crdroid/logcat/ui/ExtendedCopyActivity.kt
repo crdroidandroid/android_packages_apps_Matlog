@@ -100,7 +100,7 @@ private fun ExtendedCopyScreen(
                         MatlogIcon(R.drawable.ic_copy, contentDescription = stringResource(R.string.matlog_copy_all))
                     }
                     MatlogIconButton(onClick = onShare) {
-                        MatlogIcon(R.drawable.ic_share_white_24dp, contentDescription = stringResource(R.string.matlog_share))
+                        MatlogIcon(R.drawable.ic_share_white_24dp, contentDescription = stringResource(R.string.generic_share))
                     }
                 },
                 scrollBehavior = scrollBehavior,

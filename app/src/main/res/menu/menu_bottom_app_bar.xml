@@ -18,21 +18,21 @@
 
     <item
         android:id="@+id/menu_open_log"
-        android:alphabeticShortcut="@string/matlog_open"
+        android:alphabeticShortcut="@string/generic_open"
         android:icon="@drawable/ic_file_open"
-        android:title="@string/matlog_open"
+        android:title="@string/generic_open"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_save_log"
-        android:alphabeticShortcut="@string/matlog_save"
+        android:alphabeticShortcut="@string/generic_save"
         android:icon="@drawable/ic_save"
-        android:title="@string/matlog_save"
+        android:title="@string/generic_save"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_more"
         android:icon="@drawable/ic_more_vert"
-        android:title="@string/matlog_more_options"
+        android:title="@string/generic_more_options"
         app:showAsAction="always" />
 </menu>

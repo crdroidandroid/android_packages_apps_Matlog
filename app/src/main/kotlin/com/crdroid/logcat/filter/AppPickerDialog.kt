@@ -91,7 +91,7 @@ fun AppPickerDialog(
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp, vertical = 12.dp),
                     leadingIcon = { MatlogIcon(R.drawable.ic_search, contentDescription = null) },
-                    placeholder = { Text(stringResource(R.string.matlog_search)) },
+                    placeholder = { Text(stringResource(R.string.generic_search)) },
                     singleLine = true,
                 )
 

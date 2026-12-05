@@ -39,7 +39,7 @@ const val PREF_SCRUBBER = "scrubber"
 fun SettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
-    SettingsScaffold(title = stringResource(R.string.matlog_settings), onBack = onBack) {
+    SettingsScaffold(title = stringResource(R.string.generic_settings), onBack = onBack) {
         AppearanceSettings(prefs)
         ConfigurationSettings(prefs)
         CrashSettings(prefs)
@@ -66,7 +66,7 @@ private fun AppearanceSettings(prefs: SharedPreferences) {
     val formatError = stringResource(R.string.matlog_invalid_date_format)
     val validateFormat = { input: String -> formatError.takeUnless { LogDisplayOptions.isValidFormat(input) } }
 
-    PreferenceGroup(title = stringResource(R.string.matlog_pref_cat_appearance)) {
+    PreferenceGroup(title = stringResource(R.string.generic_appearance)) {
         item {
             ListPreference(
                 title = stringResource(R.string.matlog_pref_text_size_title),
@@ -251,7 +251,7 @@ private fun AdvancedSettings(prefs: SharedPreferences) {
     val limitError = stringResource(R.string.matlog_toast_invalid_display_limit, MIN_DISPLAY_LIMIT, MAX_DISPLAY_LIMIT)
     val scrubber by prefs.booleanState(PREF_SCRUBBER, false)
 
-    PreferenceGroup(title = stringResource(R.string.matlog_pref_cat_advanced)) {
+    PreferenceGroup(title = stringResource(R.string.generic_advanced)) {
         item {
             TextInputPreference(
                 title = stringResource(R.string.matlog_pref_log_line_period_title),

@@ -124,16 +124,16 @@ class LogcatRecordingService : Service() {
             .setContentIntent(contentIntent)
         if (paused) {
             builder.addAction(
-                R.drawable.ic_play_arrow_white_24dp, getString(R.string.matlog_resume),
+                R.drawable.ic_play_arrow_white_24dp, getString(R.string.generic_resume),
                 controlIntent(ACTION_RESUME_RECORDING, 2),
             )
         } else {
             builder.addAction(
-                R.drawable.ic_pause_white_24dp, getString(R.string.matlog_pause),
+                R.drawable.ic_pause_white_24dp, getString(R.string.generic_pause),
                 controlIntent(ACTION_PAUSE_RECORDING, 1),
             )
         }
-        builder.addAction(R.drawable.ic_stop, getString(R.string.matlog_stop), controlIntent(ACTION_STOP_RECORDING, 3))
+        builder.addAction(R.drawable.ic_stop, getString(R.string.generic_stop), controlIntent(ACTION_STOP_RECORDING, 3))
         return builder.build()
     }
 
