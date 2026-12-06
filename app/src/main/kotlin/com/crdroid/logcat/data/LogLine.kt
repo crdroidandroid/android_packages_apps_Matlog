@@ -13,6 +13,7 @@ import java.time.DateTimeException
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.util.regex.Matcher
 import java.util.regex.Pattern
 
 class LogLine {
@@ -80,6 +81,14 @@ class LogLine {
         private val LOG_PATTERN: Pattern =
             Pattern.compile("(\\w)/([^(]+)\\(\\s*(?:([^\\s:()]+):)?\\s*(\\d+)(?:\\*\\s*\\d+)?\\): ")
 
+        // "[yyyy-]MM-dd HH:mm:ss.SSS", the year is added by logcat -v year
+        private val TIMESTAMP_PATTERN: Pattern =
+            Pattern.compile("(?:\\d{4}-)?(\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3})\\s+")
+
+        // "[uid] pid tid L tag: message", the default adb logcat and bugreport format
+        private val THREADTIME_PATTERN: Pattern =
+            Pattern.compile("(?:(\\S+)\\s+)?(\\d+)\\s+\\d+\\s+([VDIWEF])\\s(.*?)\\s*:(?: |$)")
+
         // "[    12.345678] <6> message" from the helper, "<6>[    12.345678] message" from pstore
         // panic dumps and "[    12.345678] message" from the pstore console
         private val KERNEL_PATTERN: Pattern =
@@ -102,23 +111,41 @@ class LogLine {
             logLine.isExpanded = expanded
 
             var startIdx = 0
-            if (originalLine.length >= TIMESTAMP_LENGTH && originalLine[0].isDigit()) {
-                logLine.timestamp = originalLine.substring(0, TIMESTAMP_LENGTH - 1)
-                startIdx = TIMESTAMP_LENGTH
+            if (originalLine.isNotEmpty() && originalLine[0].isDigit()) {
+                val time = TIMESTAMP_PATTERN.matcher(originalLine)
+                if (time.lookingAt()) {
+                    logLine.timestamp = time.group(1)
+                    startIdx = time.end()
+                }
             }
 
-            val matcher = LOG_PATTERN.matcher(originalLine)
-            if (matcher.find(startIdx)) {
-                logLine.logLevel = convertCharToLogLevel(matcher.group(1)!![0])
-                logLine.tag = matcher.group(2)
-                logLine.uid = matcher.group(3)
-                logLine.processId = matcher.group(4)!!.toInt()
-                logLine.logOutput = originalLine.substring(matcher.end())
-            } else {
-                logLine.logOutput = originalLine
-                logLine.logLevel = -1
+            val matcher = LOG_PATTERN.matcher(originalLine).region(startIdx, originalLine.length)
+            // shared logs are usually threadtime, which only follows a timestamp
+            val thread = THREADTIME_PATTERN.matcher(originalLine).region(startIdx, originalLine.length)
+            when {
+                matcher.lookingAt() -> logLine.setFromTime(originalLine, matcher)
+                startIdx > 0 && thread.lookingAt() -> {
+                    logLine.logLevel = convertCharToLogLevel(thread.group(3)!![0])
+                    logLine.tag = thread.group(4)
+                    logLine.uid = thread.group(1)
+                    logLine.processId = thread.group(2)!!.toInt()
+                    logLine.logOutput = originalLine.substring(thread.end())
+                }
+                matcher.reset().find(startIdx) -> logLine.setFromTime(originalLine, matcher)
+                else -> {
+                    logLine.logOutput = originalLine
+                    logLine.logLevel = -1
+                }
             }
             return logLine
+        }
+
+        private fun LogLine.setFromTime(line: String, matcher: Matcher) {
+            logLevel = convertCharToLogLevel(matcher.group(1)!![0])
+            tag = matcher.group(2)
+            uid = matcher.group(3)
+            processId = matcher.group(4)!!.toInt()
+            logOutput = line.substring(matcher.end())
         }
 
         fun kernelUptimeMicros(line: String): Long? {
