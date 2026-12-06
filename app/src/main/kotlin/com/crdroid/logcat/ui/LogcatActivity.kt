@@ -28,6 +28,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.cursoradapter.widget.SimpleCursorAdapter
 import androidx.lifecycle.lifecycleScope
@@ -180,8 +181,12 @@ class LogcatActivity : AppCompatActivity(), Filter.FilterListener, LogLineViewHo
         setSupportActionBar(searchBar)
         searchBar.setOnClickListener { openSearch(true) }
 
-        findViewById<BottomAppBar>(R.id.bottomAppBar).setOnMenuItemClickListener {
-            onBottomMenuItemSelected(it.itemId)
+        findViewById<BottomAppBar>(R.id.bottomAppBar).apply {
+            setOnMenuItemClickListener { onBottomMenuItemSelected(it.itemId) }
+            // the bar floats over the list, so the last lines need room to scroll above it
+            addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
+                if (list.paddingBottom != bottom - top) list.updatePadding(bottom = bottom - top)
+            }
         }
 
         collapsedMode = !PreferenceHelper.getExpandedByDefaultPreference(this)
