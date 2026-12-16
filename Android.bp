@@ -45,6 +45,7 @@ android_app {
         "androidx.preference_preference",
         "com.crdroid.apps.resources",
         "com.google.android.material_material",
+        "commonutils",
         "kotlinx_coroutines_android",
     ],
 

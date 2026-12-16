@@ -7,7 +7,13 @@
 
 package com.crdroid.logcat.ui.compose
 
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,7 +35,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -51,9 +56,11 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -65,7 +72,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextRange
@@ -74,6 +83,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toBitmap
+import com.android.crdroid.utils.IconTinterUtils
 import com.crdroid.logcat.R
 
 private val DisabledAlpha = 0.38f
@@ -141,8 +152,9 @@ fun SettingsScaffold(
                 .padding(padding)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            content = content,
-        )
+        ) {
+            ProvideIconStyle { content() }
+        }
     }
 }
 
@@ -172,6 +184,57 @@ fun PreferenceGroup(title: String? = null, content: PreferenceGroupScope.() -> U
     }
 }
 
+private val IconStyleKeys = listOf(
+    "settings_icon_style",
+    "settings_icon_random_colors",
+    "settings_icon_corner_style",
+)
+
+private val LocalIconStyleVersion = compositionLocalOf { 0 }
+
+@Composable
+private fun ProvideIconStyle(content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    var version by remember { mutableIntStateOf(0) }
+    DisposableEffect(context) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                version++
+            }
+        }
+        IconStyleKeys.forEach {
+            context.contentResolver.registerContentObserver(
+                Settings.System.getUriFor(it), false, observer,
+            )
+        }
+        onDispose { context.contentResolver.unregisterContentObserver(observer) }
+    }
+    CompositionLocalProvider(LocalIconStyleVersion provides version, content = content)
+}
+
+// Follows the icon style picked for Settings
+@Composable
+private fun PreferenceIcon(@DrawableRes icon: Int, enabled: Boolean) {
+    val context = LocalContext.current
+    val version = LocalIconStyleVersion.current
+    val bitmap = remember(icon, version) {
+        context.getDrawable(icon)?.let { source ->
+            val tinted = IconTinterUtils.tintDrawable(
+                source, context.resources.getResourceEntryName(icon), context
+            ) ?: source
+            tinted.toBitmap().asImageBitmap()
+        }
+    }
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .alpha(if (enabled) 1f else DisabledAlpha),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (bitmap != null) Image(bitmap = bitmap, contentDescription = null)
+    }
+}
+
 @Composable
 fun BasePreference(
     title: String,
@@ -192,21 +255,7 @@ fun BasePreference(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .alpha(contentAlpha),
-            contentAlignment = Alignment.Center,
-        ) {
-            MatlogIcon(
-                id = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.size(24.dp),
-            )
-        }
+        PreferenceIcon(icon, enabled)
         Spacer(Modifier.width(16.dp))
         Column(
             modifier = Modifier
